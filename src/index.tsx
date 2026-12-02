@@ -40,6 +40,7 @@ app.get('/', (c) => {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>⚡ EV Charge Pro - Premium Charging Calculator</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <script>tailwind.config = { darkMode: ['variant', '[data-theme="dark"] &'] }</script>
     <link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet">
     <style>
       @import url('https://fonts.googleapis.com/css2?family=SF+Pro+Display:wght@300;400;500;600;700&display=swap');
@@ -175,6 +176,23 @@ app.get('/', (c) => {
         filter: grayscale(0%) opacity(100%);
         transform: scale(1.1);
       }
+
+      /* Logo tiles: every carousel logo sits on a light tile so it reads in both themes */
+      .brand-logo { background: #fff; padding: 8px; border-radius: 8px; box-sizing: content-box; }
+      .brand-logo-tile { filter: grayscale(100%) opacity(50%); }
+      [data-theme="dark"] .brand-logo { filter: none; opacity: 0.9; }
+      [data-theme="dark"] .brand-logo:hover { opacity: 1; }
+      /* Dark theme: header, nav, carousel, badges */
+      [data-theme="dark"] nav.fixed, [data-theme="dark"] header.fixed { background-color: rgba(10,10,10,0.92) !important; border-color: #3a3a3a !important; }
+      [data-theme="dark"] nav .text-gray-900, [data-theme="dark"] nav .text-gray-700, [data-theme="dark"] header .text-gray-900, [data-theme="dark"] header span { color: #fff !important; }
+      [data-theme="dark"] header .bg-gray-100 { background-color: #2a2a2a !important; }
+      [data-theme="dark"] .bg-yellow-50 { background-color: rgba(234,179,8,0.18) !important; color: #fde68a !important; border-color: rgba(234,179,8,0.5) !important; }
+      [data-theme="dark"] .bg-green-100 { background-color: rgba(34,197,94,0.18) !important; color: #bbf7d0 !important; border-color: rgba(34,197,94,0.5) !important; }
+      [data-theme="dark"] .bg-green-100 *, [data-theme="dark"] .bg-yellow-50 * { color: inherit !important; }
+      [data-theme="dark"] .text-yellow-700, [data-theme="dark"] .text-green-700 { color: inherit !important; }
+      [data-theme="dark"] h1 { color: #fff !important; }
+      /* Headline: keep descenders (y, g) from being clipped */
+      .typewriter-line { padding-bottom: 0.15em; }
     </style>
 </head>
 <body class="bg-gray-50 text-gray-900">
@@ -212,7 +230,7 @@ app.get('/', (c) => {
                     <img src="https://cdn.simpleicons.org/volkswagen/001E50" alt="Volkswagen" class="brand-logo" />
                     <img src="https://cdn.simpleicons.org/bmw/0066B1" alt="BMW" class="brand-logo" />
                     <img src="https://cdn.simpleicons.org/audi/BB0A30" alt="Audi" class="brand-logo" />
-                    <img src="https://logo.clearbit.com/mercedes-benz.com" alt="Mercedes-Benz" class="brand-logo" style="background: white; padding: 8px; border-radius: 8px;" />
+                    <img src="/static/logos/mercedes.svg" alt="Mercedes-Benz" class="brand-logo brand-logo-tile" />
                     <img src="https://cdn.simpleicons.org/hyundai/002C5F" alt="Hyundai" class="brand-logo" />
                     <img src="https://cdn.simpleicons.org/kia/05141F" alt="Kia" class="brand-logo" />
                     <img src="https://cdn.simpleicons.org/nissan/C3002F" alt="Nissan" class="brand-logo" />
@@ -227,7 +245,7 @@ app.get('/', (c) => {
                     <img src="https://cdn.simpleicons.org/volkswagen/001E50" alt="Volkswagen" class="brand-logo" />
                     <img src="https://cdn.simpleicons.org/bmw/0066B1" alt="BMW" class="brand-logo" />
                     <img src="https://cdn.simpleicons.org/audi/BB0A30" alt="Audi" class="brand-logo" />
-                    <img src="https://logo.clearbit.com/mercedes-benz.com" alt="Mercedes-Benz" class="brand-logo" style="background: white; padding: 8px; border-radius: 8px;" />
+                    <img src="/static/logos/mercedes.svg" alt="Mercedes-Benz" class="brand-logo brand-logo-tile" />
                     <img src="https://cdn.simpleicons.org/hyundai/002C5F" alt="Hyundai" class="brand-logo" />
                     <img src="https://cdn.simpleicons.org/kia/05141F" alt="Kia" class="brand-logo" />
                     <img src="https://cdn.simpleicons.org/nissan/C3002F" alt="Nissan" class="brand-logo" />
@@ -1147,6 +1165,192 @@ app.get('/', (c) => {
         document.getElementById('registerModal').addEventListener('click', (e) => {
             if (e.target.id === 'registerModal') closeRegisterModal();
         });
+    </script>
+
+    <!-- Multilingual Translation System -->
+    <script>
+        // Translation dictionary
+        const translations = {
+            en: {
+                heroTitle1: 'Calculate EV Charging Speed',
+                heroTitle2: 'In Seconds',
+                heroSubtitle: 'The most advanced EV charging calculator with 138+ vehicles, real-time cost calculation and charging curves. 100% free to start!',
+                btnStartFree: 'Start Free - No Account Needed',
+                btnLogin: 'Login',
+                btnSignup: 'Sign up free',
+                quickGuide: 'New here? Start with our Quick Guide',
+                smartSearch: 'Smart Search',
+                smartSearchDesc: 'Type and find your vehicle instantly from 138 EVs',
+                costCalc: 'Cost Calculator',
+                costCalcDesc: 'Calculate your exact charging costs per kWh',
+                stat1: 'EV Models',
+                stat2: 'Brands',
+                stat3: 'Free Start',
+                stat4: 'Calculation',
+                phrases: [
+                    { line1: 'Calculate EV Charging Speed', line2: 'In Seconds' },
+                    { line1: 'Plan Your EV Journey', line2: 'Smart and Reliable' },
+                    { line1: 'Compare 138 Vehicles', line2: 'Find Your Perfect Match' },
+                    { line1: 'Optimize Charging Costs', line2: 'Save Time and Money' }
+                ]
+            },
+            nl: {
+                heroTitle1: 'Bereken Je EV Laadsnelheid',
+                heroTitle2: 'In Seconden',
+                heroSubtitle: 'De meest geavanceerde EV laadcalculator met 138+ voertuigen, real-time kosten berekening en charging curves. 100% gratis te starten!',
+                btnStartFree: 'Start Gratis - Geen Account Nodig',
+                btnLogin: 'Inloggen',
+                btnSignup: 'Gratis aanmelden',
+                quickGuide: 'Nieuw hier? Start met onze Snelgids',
+                smartSearch: 'Slim Zoeken',
+                smartSearchDesc: 'Type en vind je voertuig direct uit 138 EV\\'s',
+                costCalc: 'Kosten Calculator',
+                costCalcDesc: 'Bereken je exacte laadkosten per kWh',
+                stat1: 'EV Modellen',
+                stat2: 'Merken',
+                stat3: 'Gratis Start',
+                stat4: 'Berekening',
+                phrases: [
+                    { line1: 'Bereken Je EV Laadsnelheid', line2: 'In Seconden' },
+                    { line1: 'Plan Je EV Reis', line2: 'Slim en Betrouwbaar' },
+                    { line1: 'Vergelijk 138 Voertuigen', line2: 'Vind Je Perfecte Match' },
+                    { line1: 'Optimaliseer Laadkosten', line2: 'Bespaar Tijd en Geld' }
+                ]
+            },
+            fr: {
+                heroTitle1: 'Calculer la Vitesse de Charge EV',
+                heroTitle2: 'En Secondes',
+                heroSubtitle: 'Le calculateur de charge EV le plus avancé avec 138+ véhicules, calcul des coûts en temps réel et courbes de charge. 100% gratuit pour commencer!',
+                btnStartFree: 'Commencer Gratuit - Aucun Compte Requis',
+                btnLogin: 'Connexion',
+                btnSignup: 'S\\'inscrire gratuitement',
+                quickGuide: 'Nouveau ici? Commencez avec notre Guide Rapide',
+                smartSearch: 'Recherche Intelligente',
+                smartSearchDesc: 'Tapez et trouvez votre véhicule instantanément parmi 138 VE',
+                costCalc: 'Calculateur de Coûts',
+                costCalcDesc: 'Calculez vos coûts de charge exacts par kWh',
+                stat1: 'Modèles EV',
+                stat2: 'Marques',
+                stat3: 'Démarrage Gratuit',
+                stat4: 'Calcul',
+                phrases: [
+                    { line1: 'Calculer la Vitesse de Charge EV', line2: 'En Secondes' },
+                    { line1: 'Planifier Votre Voyage EV', line2: 'Intelligent et Fiable' },
+                    { line1: 'Comparer 138 Véhicules', line2: 'Trouvez Votre Match Parfait' },
+                    { line1: 'Optimiser les Coûts de Charge', line2: 'Économiser Temps et Argent' }
+                ]
+            }
+        };
+        
+        // Set language function
+        function setLanguage(lang) {
+            // Save to localStorage
+            localStorage.setItem('language', lang);
+            
+            // Update UI
+            updateLanguageUI(lang);
+            
+            // Update active button
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.remove('bg-white', 'dark:bg-gray-700');
+                btn.classList.add('hover:bg-white', 'dark:hover:bg-gray-700');
+            });
+            document.querySelector(\`.lang-\${lang}\`).classList.add('bg-white', 'dark:bg-gray-700');
+            document.querySelector(\`.lang-\${lang}\`).classList.remove('hover:bg-white', 'dark:hover:bg-gray-700');
+        }
+        
+        // Update UI with translations
+        function updateLanguageUI(lang) {
+            const t = translations[lang];
+            
+            // Update hero titles
+            document.getElementById('typewriter1').textContent = t.heroTitle1;
+            document.getElementById('typewriter2').textContent = t.heroTitle2;
+            
+            // Update subtitle
+            const subtitle = document.querySelector('[data-i18n="heroSubtitle"]');
+            if (subtitle) subtitle.innerHTML = t.heroSubtitle;
+            
+            // Update buttons
+            const btnStartFree = document.querySelector('[data-i18n="btnStartFree"]');
+            if (btnStartFree) btnStartFree.textContent = t.btnStartFree;
+            
+            const btnLogin = document.querySelector('[data-i18n="btnLogin"]');
+            if (btnLogin) btnLogin.innerHTML = '<i class="fas fa-sign-in-alt mr-2"></i>' + t.btnLogin;
+            
+            // Update stats
+            const stats = document.querySelectorAll('[data-i18n^="stat"]');
+            stats.forEach(stat => {
+                const key = stat.getAttribute('data-i18n');
+                if (t[key]) stat.textContent = t[key];
+            });
+            
+            // Update feature cards
+            const smartSearch = document.querySelector('[data-i18n="smartSearch"]');
+            if (smartSearch) smartSearch.textContent = t.smartSearch;
+            
+            const smartSearchDesc = document.querySelector('[data-i18n="smartSearchDesc"]');
+            if (smartSearchDesc) smartSearchDesc.textContent = t.smartSearchDesc;
+            
+            const costCalc = document.querySelector('[data-i18n="costCalc"]');
+            if (costCalc) costCalc.textContent = t.costCalc;
+            
+            const costCalcDesc = document.querySelector('[data-i18n="costCalcDesc"]');
+            if (costCalcDesc) costCalcDesc.textContent = t.costCalcDesc;
+            
+            // Update quick guide
+            const quickGuide = document.querySelector('[data-i18n="quickGuide"]');
+            if (quickGuide) quickGuide.textContent = t.quickGuide;
+            
+            // Update typewriter phrases
+            window.translatedPhrases = t.phrases;
+        }
+        
+        // Load saved language on page load
+        (function() {
+            const savedLang = localStorage.getItem('language') || 'nl'; // Default to Dutch
+            setLanguage(savedLang);
+        })();
+    </script>
+    
+    <!-- Dark Mode Toggle Script -->
+    <script>
+        // Dark mode toggle function
+        function toggleDarkMode() {
+            const html = document.documentElement;
+            const currentTheme = html.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            
+            html.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            
+            // Toggle icons
+            const darkIcon = document.querySelector('.dark-mode-icon');
+            const lightIcon = document.querySelector('.light-mode-icon');
+            
+            if (newTheme === 'dark') {
+                darkIcon.classList.add('hidden');
+                lightIcon.classList.remove('hidden');
+            } else {
+                darkIcon.classList.remove('hidden');
+                lightIcon.classList.add('hidden');
+            }
+        }
+        
+        // Load saved theme on page load
+        (function() {
+            const savedTheme = localStorage.getItem('theme') || 'light';
+            document.documentElement.setAttribute('data-theme', savedTheme);
+            
+            if (savedTheme === 'dark') {
+                const darkIcon = document.querySelector('.dark-mode-icon');
+                const lightIcon = document.querySelector('.light-mode-icon');
+                if (darkIcon && lightIcon) {
+                    darkIcon.classList.add('hidden');
+                    lightIcon.classList.remove('hidden');
+                }
+            }
+        })();
     </script>
 </body>
 </html>
@@ -4102,191 +4306,6 @@ app.get('/app', optionalAuthMiddleware, (c) => {
         checkAuth();
     </script>
     
-    <!-- Multilingual Translation System -->
-    <script>
-        // Translation dictionary
-        const translations = {
-            en: {
-                heroTitle1: 'Calculate EV Charging Speed',
-                heroTitle2: 'In Seconds',
-                heroSubtitle: 'The most advanced EV charging calculator with 138+ vehicles, real-time cost calculation and charging curves. 100% free to start!',
-                btnStartFree: 'Start Free - No Account Needed',
-                btnLogin: 'Login',
-                btnSignup: 'Sign up free',
-                quickGuide: 'New here? Start with our Quick Guide',
-                smartSearch: 'Smart Search',
-                smartSearchDesc: 'Type and find your vehicle instantly from 138 EVs',
-                costCalc: 'Cost Calculator',
-                costCalcDesc: 'Calculate your exact charging costs per kWh',
-                stat1: 'EV Models',
-                stat2: 'Brands',
-                stat3: 'Free Start',
-                stat4: 'Calculation',
-                phrases: [
-                    { line1: 'Calculate EV Charging Speed', line2: 'In Seconds' },
-                    { line1: 'Plan Your EV Journey', line2: 'Smart and Reliable' },
-                    { line1: 'Compare 138 Vehicles', line2: 'Find Your Perfect Match' },
-                    { line1: 'Optimize Charging Costs', line2: 'Save Time and Money' }
-                ]
-            },
-            nl: {
-                heroTitle1: 'Bereken Je EV Laadsnelheid',
-                heroTitle2: 'In Seconden',
-                heroSubtitle: 'De meest geavanceerde EV laadcalculator met 138+ voertuigen, real-time kosten berekening en charging curves. 100% gratis te starten!',
-                btnStartFree: 'Start Gratis - Geen Account Nodig',
-                btnLogin: 'Inloggen',
-                btnSignup: 'Gratis aanmelden',
-                quickGuide: 'Nieuw hier? Start met onze Snelgids',
-                smartSearch: 'Slim Zoeken',
-                smartSearchDesc: 'Type en vind je voertuig direct uit 138 EV\'s',
-                costCalc: 'Kosten Calculator',
-                costCalcDesc: 'Bereken je exacte laadkosten per kWh',
-                stat1: 'EV Modellen',
-                stat2: 'Merken',
-                stat3: 'Gratis Start',
-                stat4: 'Berekening',
-                phrases: [
-                    { line1: 'Bereken Je EV Laadsnelheid', line2: 'In Seconden' },
-                    { line1: 'Plan Je EV Reis', line2: 'Slim en Betrouwbaar' },
-                    { line1: 'Vergelijk 138 Voertuigen', line2: 'Vind Je Perfecte Match' },
-                    { line1: 'Optimaliseer Laadkosten', line2: 'Bespaar Tijd en Geld' }
-                ]
-            },
-            fr: {
-                heroTitle1: 'Calculer la Vitesse de Charge EV',
-                heroTitle2: 'En Secondes',
-                heroSubtitle: 'Le calculateur de charge EV le plus avancé avec 138+ véhicules, calcul des coûts en temps réel et courbes de charge. 100% gratuit pour commencer!',
-                btnStartFree: 'Commencer Gratuit - Aucun Compte Requis',
-                btnLogin: 'Connexion',
-                btnSignup: 'S\'inscrire gratuitement',
-                quickGuide: 'Nouveau ici? Commencez avec notre Guide Rapide',
-                smartSearch: 'Recherche Intelligente',
-                smartSearchDesc: 'Tapez et trouvez votre véhicule instantanément parmi 138 VE',
-                costCalc: 'Calculateur de Coûts',
-                costCalcDesc: 'Calculez vos coûts de charge exacts par kWh',
-                stat1: 'Modèles EV',
-                stat2: 'Marques',
-                stat3: 'Démarrage Gratuit',
-                stat4: 'Calcul',
-                phrases: [
-                    { line1: 'Calculer la Vitesse de Charge EV', line2: 'En Secondes' },
-                    { line1: 'Planifier Votre Voyage EV', line2: 'Intelligent et Fiable' },
-                    { line1: 'Comparer 138 Véhicules', line2: 'Trouvez Votre Match Parfait' },
-                    { line1: 'Optimiser les Coûts de Charge', line2: 'Économiser Temps et Argent' }
-                ]
-            }
-        };
-        
-        // Set language function
-        function setLanguage(lang) {
-            // Save to localStorage
-            localStorage.setItem('language', lang);
-            
-            // Update UI
-            updateLanguageUI(lang);
-            
-            // Update active button
-            document.querySelectorAll('.lang-btn').forEach(btn => {
-                btn.classList.remove('bg-white', 'dark:bg-gray-700');
-                btn.classList.add('hover:bg-white', 'dark:hover:bg-gray-700');
-            });
-            document.querySelector(\`.lang-\${lang}\`).classList.add('bg-white', 'dark:bg-gray-700');
-            document.querySelector(\`.lang-\${lang}\`).classList.remove('hover:bg-white', 'dark:hover:bg-gray-700');
-        }
-        
-        // Update UI with translations
-        function updateLanguageUI(lang) {
-            const t = translations[lang];
-            
-            // Update hero titles
-            document.getElementById('typewriter1').textContent = t.heroTitle1;
-            document.getElementById('typewriter2').textContent = t.heroTitle2;
-            
-            // Update subtitle
-            const subtitle = document.querySelector('[data-i18n="heroSubtitle"]');
-            if (subtitle) subtitle.innerHTML = t.heroSubtitle;
-            
-            // Update buttons
-            const btnStartFree = document.querySelector('[data-i18n="btnStartFree"]');
-            if (btnStartFree) btnStartFree.textContent = t.btnStartFree;
-            
-            const btnLogin = document.querySelector('[data-i18n="btnLogin"]');
-            if (btnLogin) btnLogin.innerHTML = '<i class="fas fa-sign-in-alt mr-2"></i>' + t.btnLogin;
-            
-            // Update stats
-            const stats = document.querySelectorAll('[data-i18n^="stat"]');
-            stats.forEach(stat => {
-                const key = stat.getAttribute('data-i18n');
-                if (t[key]) stat.textContent = t[key];
-            });
-            
-            // Update feature cards
-            const smartSearch = document.querySelector('[data-i18n="smartSearch"]');
-            if (smartSearch) smartSearch.textContent = t.smartSearch;
-            
-            const smartSearchDesc = document.querySelector('[data-i18n="smartSearchDesc"]');
-            if (smartSearchDesc) smartSearchDesc.textContent = t.smartSearchDesc;
-            
-            const costCalc = document.querySelector('[data-i18n="costCalc"]');
-            if (costCalc) costCalc.textContent = t.costCalc;
-            
-            const costCalcDesc = document.querySelector('[data-i18n="costCalcDesc"]');
-            if (costCalcDesc) costCalcDesc.textContent = t.costCalcDesc;
-            
-            // Update quick guide
-            const quickGuide = document.querySelector('[data-i18n="quickGuide"]');
-            if (quickGuide) quickGuide.textContent = t.quickGuide;
-            
-            // Update typewriter phrases
-            window.translatedPhrases = t.phrases;
-        }
-        
-        // Load saved language on page load
-        (function() {
-            const savedLang = localStorage.getItem('language') || 'nl'; // Default to Dutch
-            setLanguage(savedLang);
-        })();
-    </script>
-    
-    <!-- Dark Mode Toggle Script -->
-    <script>
-        // Dark mode toggle function
-        function toggleDarkMode() {
-            const html = document.documentElement;
-            const currentTheme = html.getAttribute('data-theme');
-            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
-            
-            html.setAttribute('data-theme', newTheme);
-            localStorage.setItem('theme', newTheme);
-            
-            // Toggle icons
-            const darkIcon = document.querySelector('.dark-mode-icon');
-            const lightIcon = document.querySelector('.light-mode-icon');
-            
-            if (newTheme === 'dark') {
-                darkIcon.classList.add('hidden');
-                lightIcon.classList.remove('hidden');
-            } else {
-                darkIcon.classList.remove('hidden');
-                lightIcon.classList.add('hidden');
-            }
-        }
-        
-        // Load saved theme on page load
-        (function() {
-            const savedTheme = localStorage.getItem('theme') || 'light';
-            document.documentElement.setAttribute('data-theme', savedTheme);
-            
-            if (savedTheme === 'dark') {
-                const darkIcon = document.querySelector('.dark-mode-icon');
-                const lightIcon = document.querySelector('.light-mode-icon');
-                if (darkIcon && lightIcon) {
-                    darkIcon.classList.add('hidden');
-                    lightIcon.classList.remove('hidden');
-                }
-            }
-        })();
-    </script>
     
     <script src="/static/app.js"></script>
 </body>
