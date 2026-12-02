@@ -130,9 +130,21 @@ app.get('/', (c) => {
 
         <div class="ev-label"><span data-i18n="charger">Laadpaal</span><b id="evKwVal">50 kW</b></div>
         <input id="evKwR" class="ev-range" type="range" min="3" max="350" value="50" step="1" aria-label="kW">
+        <div class="ev-chips" id="evKwQ">
+          <button class="ev-chip" data-v="11">11</button>
+          <button class="ev-chip" data-v="50">50</button>
+          <button class="ev-chip" data-v="150">150</button>
+          <button class="ev-chip" data-v="350">350</button>
+        </div>
 
         <div class="ev-label"><span data-i18n="time">Laadtijd</span><b id="evMinVal">10 min</b></div>
         <input id="evMinR" class="ev-range" type="range" min="1" max="60" value="10" step="1" aria-label="min">
+        <div class="ev-chips" id="evMinQ">
+          <button class="ev-chip" data-v="5">5 min</button>
+          <button class="ev-chip" data-v="10">10 min</button>
+          <button class="ev-chip" data-v="20">20 min</button>
+          <button class="ev-chip" data-v="30">30 min</button>
+        </div>
         <div id="evError" data-i18n="err">De voertuigen konden niet geladen worden. Probeer later opnieuw.</div>
       </section>
 
@@ -498,6 +510,7 @@ app.get('/', (c) => {
         $("evKm").textContent = Math.round(r.km);
         $("evMin").textContent = mins;
         $("evSocVal").textContent = soc + "%";
+        syncQuick();
         $("evKwVal").textContent = kw + " kW";
         $("evMinVal").textContent = mins + " min";
         $("evDet").textContent = tt("battTo") + " " + soc + "% → " + Math.round(r.endSoc) + "% · " + tt("power") + " " + Math.round(r.firstKw) + " kW" + (r.firstKw + 0.5 < kw ? " (" + tt("limitedBy") + ")" : "") + " · ≈ " + Math.round(r.kmPerHour) + " km " + tt("perHour");
@@ -535,6 +548,19 @@ app.get('/', (c) => {
       }
       $("evKwR").addEventListener("input", function (e) { kw = parseInt(e.target.value, 10); render(); });
       $("evMinR").addEventListener("input", function (e) { mins = parseInt(e.target.value, 10); render(); });
+      function quick(qid, rid, set) {
+        $(qid).addEventListener("click", function (e) {
+          var b = e.target.closest(".ev-chip"); if (!b) return;
+          var v = parseInt(b.getAttribute("data-v"), 10); $(rid).value = v; set(v); render();
+        });
+      }
+      quick("evKwQ", "evKwR", function (v) { kw = v; });
+      quick("evMinQ", "evMinR", function (v) { mins = v; });
+      function syncQuick() {
+        [["evKwQ", kw], ["evMinQ", mins]].forEach(function (p) {
+          $(p[0]).querySelectorAll(".ev-chip").forEach(function (c) { c.classList.toggle("on", parseInt(c.getAttribute("data-v"), 10) === p[1]); });
+        });
+      }
 
       var th = "light", lg = "nl";
       try { th = localStorage.getItem("theme") || "light"; lg = localStorage.getItem("language") || "nl"; } catch (e) {}
