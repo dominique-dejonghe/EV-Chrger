@@ -34,862 +34,139 @@ app.route('/api/auth', authRoutes)
 app.get('/', (c) => {
   return c.html(`
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth" data-theme="light">
+<html lang="nl" class="scroll-smooth" data-theme="light">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>⚡ EV Charge Pro - Premium Charging Calculator</title>
+    <title>EV Charge - hoeveel km laad je in 10 minuten?</title>
+    <meta name="description" content="Kies je elektrische auto en zie meteen hoeveel kilometer je bijlaadt in 5, 10, 20 of 30 minuten.">
+    <meta name="theme-color" content="#2563eb">
     <script src="https://cdn.tailwindcss.com"></script>
     <script>tailwind.config = { darkMode: ['variant', '[data-theme="dark"] &'] }</script>
     <link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet">
     <style>
-      @import url('https://fonts.googleapis.com/css2?family=SF+Pro+Display:wght@300;400;500;600;700&display=swap');
-      * { margin: 0; padding: 0; box-sizing: border-box; }
-      body { font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; -webkit-font-smoothing: antialiased; transition: background-color 0.3s, color 0.3s; }
-      
-      /* Dark Mode Variables */
-      [data-theme="dark"] {
-        --bg-primary: #000000;
-        --bg-secondary: #1a1a1a;
-        --bg-card: #2a2a2a;
-        --text-primary: #ffffff;
-        --text-secondary: #a0a0a0;
-        --border-color: #3a3a3a;
-      }
-      
-      [data-theme="light"] {
-        --bg-primary: #ffffff;
-        --bg-secondary: #f9fafb;
-        --bg-card: #ffffff;
-        --text-primary: #111827;
-        --text-secondary: #6b7280;
-        --border-color: #e5e7eb;
-      }
-      
-      /* Apply theme colors */
-      body { background-color: var(--bg-primary); color: var(--text-primary); }
-      [data-theme="dark"] .hero-with-bg { background: linear-gradient(to bottom, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.90) 50%, rgba(0, 0, 0, 0.95) 100%), url('https://images.unsplash.com/photo-1593941707882-a5bba14938c7?w=2000&q=90') center/cover; }
-      [data-theme="dark"] .bg-white { background-color: var(--bg-card) !important; color: var(--text-primary) !important; }
-      [data-theme="dark"] .text-gray-900 { color: var(--text-primary) !important; }
-      [data-theme="dark"] .text-gray-600 { color: var(--text-secondary) !important; }
-      [data-theme="dark"] .border-gray-200 { border-color: var(--border-color) !important; }
-      [data-theme="dark"] .bg-gray-50 { background-color: var(--bg-secondary) !important; }
-      .gradient-text { background: linear-gradient(135deg, #007AFF 0%, #0051D5 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-      .gradient-bg { background: linear-gradient(135deg, #007AFF 0%, #0051D5 100%); }
-      .apple-card { background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(20px) saturate(180%); box-shadow: 0 1px 3px rgba(0,0,0,0.05), 0 20px 40px rgba(0,0,0,0.08); }
-      
-      /* Tesla Supercharger Background - More Prominent & Visual */
-      .hero-with-bg {
-        background: 
-          linear-gradient(to bottom, rgba(249, 250, 251, 0.85) 0%, rgba(249, 250, 251, 0.90) 50%, rgba(249, 250, 251, 0.95) 100%),
-          url('https://images.unsplash.com/photo-1593941707882-a5bba14938c7?w=2000&q=90') center/cover;
-        background-attachment: fixed;
-      }
-      
-      /* Typewriter Effect Animation - Infinite Loop */
-      @keyframes typewriter {
-        from { width: 0; }
-        to { width: 100%; }
-      }
-      
-      @keyframes blink {
-        0%, 100% { border-color: transparent; }
-        50% { border-color: #007AFF; }
-      }
-      
-      @keyframes fadeOut {
-        0% { opacity: 1; }
-        100% { opacity: 0; }
-      }
-      
-      .typewriter-container {
-        display: inline-block;
-        max-width: 100%;
-      }
-      
-      .typewriter-line {
-        overflow: hidden;
-        border-right: 3px solid transparent;
-        white-space: nowrap;
-        margin: 0 auto;
-        width: 0;
-        opacity: 0;
-        max-width: 100%;
-      }
-      
-      .typewriter-line.typing {
-        border-right: 3px solid #007AFF;
-      }
-      
-      .typewriter-line.line1.animate {
-        opacity: 1;
-        animation: 
-          typewriter 2s steps(25, end) forwards,
-          blink 0.75s step-end infinite;
-      }
-      
-      .typewriter-line.line2.animate {
-        opacity: 1;
-        animation: 
-          typewriter 1.8s steps(20, end) forwards,
-          blink 0.75s step-end infinite;
-      }
-      
-      .typewriter-line.fade {
-        animation: fadeOut 0.5s forwards;
-      }
-      
-      /* EV Brand Logo Carousel - Infinite Scroll Animation */
-      @keyframes scroll {
-        0% { transform: translateX(0); }
-        100% { transform: translateX(-50%); }
-      }
-      
-      .logo-carousel {
-        display: flex;
-        overflow: hidden;
-        user-select: none;
-        gap: 4rem;
-        mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
-        -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
-      }
-      
-      .logo-track {
-        display: flex;
-        gap: 4rem;
-        animation: scroll 40s linear infinite;
-      }
-      
-      .logo-track:hover {
-        animation-play-state: paused;
-      }
-      
-      .brand-logo {
-        height: 48px;
-        width: auto;
-        filter: grayscale(100%) opacity(50%);
-        transition: all 0.3s ease;
-        flex-shrink: 0;
-      }
-      
-      .brand-logo:hover {
-        filter: grayscale(0%) opacity(100%);
-        transform: scale(1.1);
-      }
-
-      /* Logo tiles: every carousel logo sits on a light tile so it reads in both themes */
-      .brand-logo { background: #fff; padding: 8px; border-radius: 8px; box-sizing: content-box; }
-      .brand-logo-tile { filter: grayscale(100%) opacity(50%); }
-      [data-theme="dark"] .brand-logo { filter: none; opacity: 0.9; }
-      [data-theme="dark"] .brand-logo:hover { opacity: 1; }
-      /* Dark theme: header, nav, carousel, badges */
-      [data-theme="dark"] nav.fixed, [data-theme="dark"] header.fixed { background-color: rgba(10,10,10,0.92) !important; border-color: #3a3a3a !important; }
-      [data-theme="dark"] nav .text-gray-900, [data-theme="dark"] nav .text-gray-700, [data-theme="dark"] header .text-gray-900, [data-theme="dark"] header span { color: #fff !important; }
-      [data-theme="dark"] header .bg-gray-100 { background-color: #2a2a2a !important; }
-      [data-theme="dark"] .bg-yellow-50 { background-color: rgba(234,179,8,0.18) !important; color: #fde68a !important; border-color: rgba(234,179,8,0.5) !important; }
-      [data-theme="dark"] .bg-green-100 { background-color: rgba(34,197,94,0.18) !important; color: #bbf7d0 !important; border-color: rgba(34,197,94,0.5) !important; }
-      [data-theme="dark"] .bg-green-100 *, [data-theme="dark"] .bg-yellow-50 * { color: inherit !important; }
-      [data-theme="dark"] .text-yellow-700, [data-theme="dark"] .text-green-700 { color: inherit !important; }
-      [data-theme="dark"] h1 { color: #fff !important; }
-      /* Dark theme: social proof pills keep readable text */
-      [data-theme="dark"] .bg-green-50 { background-color: rgba(34,197,94,0.18) !important; border-color: rgba(34,197,94,0.5) !important; }
-      [data-theme="dark"] .bg-green-50 .text-green-700 { color: #bbf7d0 !important; }
-      [data-theme="dark"] .bg-green-50 .text-gray-600 { color: #e5e7eb !important; }
-      [data-theme="dark"] .bg-blue-50 { background-color: rgba(59,130,246,0.2) !important; border-color: rgba(96,165,250,0.5) !important; }
-      [data-theme="dark"] .bg-blue-50 .text-blue-700 { color: #bfdbfe !important; }
-      [data-theme="dark"] .bg-yellow-50 .text-gray-900, [data-theme="dark"] .bg-yellow-50 .text-gray-600 { color: #fef3c7 !important; }
-      /* Headline: keep descenders (y, g) from being clipped */
-      .typewriter-line { padding-bottom: 0.15em; }
+      :root { --bg:#f6f7f9; --card:#ffffff; --text:#0f172a; --muted:#64748b; --line:#e2e8f0; --accent:#2563eb; --accent-soft:#eaf1ff; --accent-text:#ffffff; }
+      [data-theme="dark"] { --bg:#0b0d10; --card:#14181d; --text:#f1f5f9; --muted:#94a3b8; --line:#262c34; --accent:#60a5fa; --accent-soft:#16233a; --accent-text:#0b0d10; }
+      html, body { background: var(--bg); color: var(--text); }
+      body { font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, Arial, sans-serif; -webkit-font-smoothing: antialiased; margin: 0; min-height: 100vh; }
+      .ev-wrap { max-width: 560px; margin: 0 auto; padding: 0 16px; }
+      .ev-top { position: sticky; top: 0; z-index: 40; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+      .ev-top-in { max-width: 560px; margin: 0 auto; padding: 10px 16px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+      .ev-logo { white-space: nowrap; display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 18px; color: var(--text); text-decoration: none; }
+      .ev-logo i { color: var(--accent); }
+      .ev-tools { display: flex; align-items: center; gap: 6px; }
+      .ev-seg { display: inline-flex; background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 2px; }
+      .lang-btn { border: 0; background: transparent; border-radius: 999px; width: 34px; height: 30px; font-size: 16px; cursor: pointer; opacity: .55; }
+      .lang-btn.active-lang { background: var(--accent-soft); opacity: 1; }
+      .ev-icon { border: 1px solid var(--line); background: var(--card); color: var(--text); width: 36px; height: 34px; border-radius: 999px; cursor: pointer; }
+      .ev-link { background: transparent; border: 0; color: var(--accent); font-weight: 600; font-size: 14px; cursor: pointer; padding: 6px 8px; }
+      h1.ev-h1 { font-size: 26px; line-height: 1.2; font-weight: 700; margin: 22px 0 6px; letter-spacing: -0.02em; }
+      p.ev-sub { color: var(--muted); font-size: 15px; margin: 0 0 16px; }
+      .ev-card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 16px; margin-bottom: 14px; }
+      .ev-label { display: flex; justify-content: space-between; align-items: baseline; font-size: 13px; font-weight: 600; color: var(--muted); margin: 14px 0 6px; }
+      .ev-label:first-child { margin-top: 0; }
+      .ev-label b { color: var(--text); font-size: 15px; }
+      select.ev-select { width: 100%; font-size: 16px; padding: 13px 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg); color: var(--text); }
+      input[type=range].ev-range { width: 100%; accent-color: var(--accent); height: 32px; }
+      .ev-chips { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+      .ev-chip { padding: 12px 4px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg); color: var(--text); font-size: 15px; font-weight: 600; cursor: pointer; text-align: center; }
+      .ev-chip small { display: block; font-weight: 500; font-size: 11px; color: var(--muted); margin-top: 2px; }
+      .ev-chip.on { background: var(--accent); border-color: var(--accent); color: var(--accent-text); }
+      .ev-chip.on small { color: var(--accent-text); opacity: .85; }
+      .ev-result { background: var(--accent); color: var(--accent-text); border-radius: 22px; padding: 22px 18px; text-align: center; margin-bottom: 8px; }
+      .ev-big { font-size: 64px; line-height: 1; font-weight: 800; letter-spacing: -0.03em; }
+      .ev-big span { font-size: 26px; font-weight: 700; margin-left: 4px; }
+      .ev-res-sub { margin-top: 6px; font-size: 16px; font-weight: 600; opacity: .95; }
+      .ev-res-det { margin-top: 10px; font-size: 13px; opacity: .85; line-height: 1.5; }
+      .ev-note { color: var(--muted); font-size: 12px; margin: 6px 4px 18px; }
+      .ev-result { margin-top: 4px; }
+      .ev-h2 { font-size: 18px; font-weight: 700; margin: 26px 0 10px; }
+      .ev-plans { display: grid; gap: 12px; }
+      .ev-plan h3 { margin: 0; font-size: 16px; font-weight: 700; }
+      .ev-price { font-size: 26px; font-weight: 800; margin: 4px 0 8px; }
+      .ev-price small { font-size: 13px; font-weight: 500; color: var(--muted); }
+      .ev-plan ul { list-style: none; padding: 0; margin: 0 0 12px; color: var(--muted); font-size: 14px; }
+      .ev-plan li { padding: 3px 0; } .ev-plan li:before { content: "✓"; color: var(--accent); font-weight: 700; margin-right: 8px; }
+      .ev-btn { width: 100%; padding: 13px; border-radius: 12px; border: 1px solid var(--accent); background: var(--accent); color: var(--accent-text); font-weight: 700; font-size: 15px; cursor: pointer; }
+      .ev-btn.ghost { background: transparent; color: var(--accent); }
+      .ev-foot { color: var(--muted); font-size: 12px; text-align: center; padding: 26px 0 36px; }
+      .ev-foot a { color: var(--muted); }
+      #evError { display: none; color: #b91c1c; font-size: 14px; margin-top: 10px; }
     </style>
 </head>
-<body class="bg-gray-50 text-gray-900">
-    <!-- Navigation Header -->
-    <nav class="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md shadow-sm border-b border-gray-200">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between items-center h-14">
-                <a href="/" class="flex items-center space-x-3 cursor-pointer hover:opacity-80 transition-opacity">
-                    <i class="fas fa-bolt text-2xl text-blue-600"></i>
-                    <span class="text-lg font-semibold text-gray-900">EV Charge</span>
-                </a>
-                <div class="flex items-center space-x-3">
-                    <button onclick="showLoginModal()" class="px-4 py-2 text-sm text-gray-700 hover:text-gray-900 transition-colors">
-                        Login
-                    </button>
-                    <button onclick="showRegisterModal()" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white text-sm rounded-full transition-colors">
-                        Sign up free
-                    </button>
-                </div>
-            </div>
+<body>
+    <header class="ev-top">
+      <div class="ev-top-in">
+        <a class="ev-logo" href="/"><i class="fas fa-bolt"></i><span>EV Charge</span></a>
+        <div class="ev-tools">
+          <div class="ev-seg">
+            <button class="lang-btn lang-en" onclick="setLanguage('en')" title="English">🇬🇧</button>
+            <button class="lang-btn lang-nl" onclick="setLanguage('nl')" title="Nederlands">🇳🇱</button>
+            <button class="lang-btn lang-fr" onclick="setLanguage('fr')" title="Français">🇫🇷</button>
+          </div>
+          <button class="ev-icon" id="themeToggleBtn" onclick="toggleDarkMode()" title="Toggle Dark Mode"><i class="fas fa-moon dark-mode-icon"></i><i class="fas fa-sun light-mode-icon" style="display:none"></i></button>
+          <button class="ev-link" onclick="showLoginModal()" data-i18n="login">Inloggen</button>
         </div>
-    </nav>
-    
-    <!-- EV Brand Carousel Section - Top Banner -->
-    <div class="pt-14"></div> <!-- Spacer for fixed nav -->
-    <section class="py-8 bg-white border-b border-gray-200">
-        <div class="max-w-7xl mx-auto px-6">
-            <h2 class="text-center text-sm font-semibold text-gray-500 uppercase tracking-wider mb-6">
-                Supported Brands
-            </h2>
-            <div class="logo-carousel">
-                <div class="logo-track">
-                    <!-- First set of logos -->
-                    <img src="https://cdn.simpleicons.org/tesla/000000" alt="Tesla" class="brand-logo" />
-                    <img src="https://cdn.simpleicons.org/volkswagen/001E50" alt="Volkswagen" class="brand-logo" />
-                    <img src="https://cdn.simpleicons.org/bmw/0066B1" alt="BMW" class="brand-logo" />
-                    <img src="https://cdn.simpleicons.org/audi/BB0A30" alt="Audi" class="brand-logo" />
-                    <img src="/static/logos/mercedes.svg" alt="Mercedes-Benz" class="brand-logo brand-logo-tile" />
-                    <img src="https://cdn.simpleicons.org/hyundai/002C5F" alt="Hyundai" class="brand-logo" />
-                    <img src="https://cdn.simpleicons.org/kia/05141F" alt="Kia" class="brand-logo" />
-                    <img src="https://cdn.simpleicons.org/nissan/C3002F" alt="Nissan" class="brand-logo" />
-                    <img src="https://cdn.simpleicons.org/renault/000000" alt="Renault" class="brand-logo" />
-                    <img src="https://cdn.simpleicons.org/peugeot/000000" alt="Peugeot" class="brand-logo" />
-                    <img src="https://cdn.simpleicons.org/ford/00274D" alt="Ford" class="brand-logo" />
-                    <img src="https://cdn.simpleicons.org/volvo/000000" alt="Volvo" class="brand-logo" />
-                    <img src="https://cdn.simpleicons.org/porsche/000000" alt="Porsche" class="brand-logo" />
-                    <img src="https://cdn.simpleicons.org/opel/F7D507" alt="Opel" class="brand-logo" />
-                    <!-- Duplicate set for seamless loop -->
-                    <img src="https://cdn.simpleicons.org/tesla/000000" alt="Tesla" class="brand-logo" />
-                    <img src="https://cdn.simpleicons.org/volkswagen/001E50" alt="Volkswagen" class="brand-logo" />
-                    <img src="https://cdn.simpleicons.org/bmw/0066B1" alt="BMW" class="brand-logo" />
-                    <img src="https://cdn.simpleicons.org/audi/BB0A30" alt="Audi" class="brand-logo" />
-                    <img src="/static/logos/mercedes.svg" alt="Mercedes-Benz" class="brand-logo brand-logo-tile" />
-                    <img src="https://cdn.simpleicons.org/hyundai/002C5F" alt="Hyundai" class="brand-logo" />
-                    <img src="https://cdn.simpleicons.org/kia/05141F" alt="Kia" class="brand-logo" />
-                    <img src="https://cdn.simpleicons.org/nissan/C3002F" alt="Nissan" class="brand-logo" />
-                    <img src="https://cdn.simpleicons.org/renault/000000" alt="Renault" class="brand-logo" />
-                    <img src="https://cdn.simpleicons.org/peugeot/000000" alt="Peugeot" class="brand-logo" />
-                    <img src="https://cdn.simpleicons.org/ford/00274D" alt="Ford" class="brand-logo" />
-                    <img src="https://cdn.simpleicons.org/volvo/000000" alt="Volvo" class="brand-logo" />
-                    <img src="https://cdn.simpleicons.org/porsche/000000" alt="Porsche" class="brand-logo" />
-                    <img src="https://cdn.simpleicons.org/opel/F7D507" alt="Opel" class="brand-logo" />
-                </div>
-            </div>
-        </div>
-    </section>
-    
-    <!-- Fixed Header with Language & Dark Mode Toggle -->
-    <header class="fixed top-0 left-0 right-0 z-50 bg-white/80 dark:bg-black/80 backdrop-blur-md border-b border-gray-200 dark:border-gray-800">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between">
-            <div class="flex items-center gap-2">
-                <i class="fas fa-bolt text-2xl text-blue-600"></i>
-                <span class="text-xl font-bold">EV Charge</span>
-            </div>
-            <div class="flex items-center gap-3">
-                <!-- Language Toggle -->
-                <div class="flex items-center gap-2 p-2 rounded-full bg-gray-100 dark:bg-gray-800">
-                    <button onclick="setLanguage('en')" class="lang-btn lang-en p-2 rounded-full hover:bg-white dark:hover:bg-gray-700 transition-all" title="English">
-                        🇬🇧
-                    </button>
-                    <button onclick="setLanguage('nl')" class="lang-btn lang-nl p-2 rounded-full bg-white dark:bg-gray-700 transition-all" title="Nederlands">
-                        🇳🇱
-                    </button>
-                    <button onclick="setLanguage('fr')" class="lang-btn lang-fr p-2 rounded-full hover:bg-white dark:hover:bg-gray-700 transition-all" title="Français">
-                        🇫🇷
-                    </button>
-                </div>
-                <!-- Dark Mode Toggle -->
-                <button onclick="toggleDarkMode()" class="p-3 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 transition-all" title="Toggle Dark Mode">
-                    <i class="fas fa-moon text-xl dark-mode-icon"></i>
-                    <i class="fas fa-sun text-xl light-mode-icon hidden"></i>
-                </button>
-            </div>
-        </div>
+      </div>
     </header>
-    
-    <!-- Hero Section - Apple Style with Tesla Supercharger Background -->
-    <section class="min-h-screen flex flex-col justify-center px-4 sm:px-6 py-20 pt-32 hero-with-bg overflow-x-hidden">
-        <div class="max-w-5xl mx-auto text-center w-full">
-            <div class="mb-12">
-                <h1 class="text-5xl sm:text-6xl md:text-7xl font-semibold mb-6 tracking-tight text-gray-900 overflow-visible" style="letter-spacing: -0.02em;">
-                    <div class="typewriter-container">
-                        <div class="typewriter-line line1" id="typewriter1">Bereken Je EV Laadsnelheid</div>
-                    </div>
-                    <br>
-                    <span class="text-blue-600 typewriter-line line2" id="typewriter2">In Seconden</span>
-                </h1>
-                <script>
-                    // Use translated phrases (set by language switcher)
-                    window.translatedPhrases = window.translatedPhrases || [
-                        { line1: 'Bereken Je EV Laadsnelheid', line2: 'In Seconden' },
-                        { line1: 'Plan Je EV Reis', line2: 'Slim en Betrouwbaar' },
-                        { line1: 'Vergelijk 138 Voertuigen', line2: 'Vind Je Perfecte Match' },
-                        { line1: 'Optimaliseer Laadkosten', line2: 'Bespaar Tijd en Geld' }
-                    ];
-                    let currentPhraseIndex = 0;
-                    
-                    // Infinite Typewriter Loop with rotating text
-                    function typewriterLoop() {
-                        const line1 = document.getElementById('typewriter1');
-                        const line2 = document.getElementById('typewriter2');
-                        
-                        // Get current phrase from translated phrases
-                        const phrases = window.translatedPhrases || [];
-                        const currentPhrase = phrases[currentPhraseIndex];
-                        
-                        // Update text content
-                        line1.textContent = currentPhrase.line1;
-                        line2.textContent = currentPhrase.line2;
-                        
-                        // Reset both lines
-                        line1.className = 'typewriter-line line1';
-                        line2.className = 'gradient-text typewriter-line line2';
-                        line1.style.width = '0';
-                        line2.style.width = '0';
-                        
-                        // Start Line 1 typing
-                        setTimeout(() => {
-                            line1.classList.add('animate', 'typing');
-                        }, 100);
-                        
-                        // Remove cursor from Line 1, start Line 2
-                        setTimeout(() => {
-                            line1.classList.remove('typing');
-                            line2.classList.add('animate', 'typing');
-                        }, 2200);
-                        
-                        // Remove cursor from Line 2
-                        setTimeout(() => {
-                            line2.classList.remove('typing');
-                        }, 4100);
-                        
-                        // Fade out both lines
-                        setTimeout(() => {
-                            line1.classList.add('fade');
-                            line2.classList.add('fade');
-                        }, 6000);
-                        
-                        // Move to next phrase and loop again
-                        setTimeout(() => {
-                            currentPhraseIndex = (currentPhraseIndex + 1) % phrases.length;
-                            typewriterLoop();
-                        }, 6600);
-                    }
-                    
-                    // Start the loop
-                    typewriterLoop();
-                </script>
-                <p class="text-xl md:text-2xl text-gray-600 mb-8 max-w-3xl mx-auto font-light" data-i18n="heroSubtitle">
-                    De meest geavanceerde EV laadcalculator met 138+ voertuigen,<br>
-                    real-time kosten berekening en charging curves. <span class="text-blue-600 font-semibold">100% gratis te starten!</span>
-                </p>
-                
-                <!-- CIALDINI MAXIMIZED: Social Proof + Authority + Scarcity -->
-                <div class="max-w-4xl mx-auto mb-12">
-                    <!-- Top Social Proof Bar -->
-                    <div class="flex justify-center items-center gap-6 mb-8 flex-wrap">
-                        <div class="flex items-center gap-2 bg-green-50 px-4 py-2 rounded-full border border-green-200">
-                            <div class="flex -space-x-2">
-                                <img src="https://i.pravatar.cc/32?img=1" class="w-8 h-8 rounded-full border-2 border-white" alt="User" />
-                                <img src="https://i.pravatar.cc/32?img=2" class="w-8 h-8 rounded-full border-2 border-white" alt="User" />
-                                <img src="https://i.pravatar.cc/32?img=3" class="w-8 h-8 rounded-full border-2 border-white" alt="User" />
-                                <img src="https://i.pravatar.cc/32?img=4" class="w-8 h-8 rounded-full border-2 border-white" alt="User" />
-                                <div class="w-8 h-8 rounded-full border-2 border-white bg-green-600 flex items-center justify-center text-white text-xs font-bold">
-                                    +2.5K
-                                </div>
-                            </div>
-                            <div class="text-sm">
-                                <span class="font-bold text-green-700">2,847 drivers</span>
-                                <span class="text-gray-600"> trust us</span>
-                            </div>
-                        </div>
-                        <div class="flex items-center gap-2 bg-yellow-50 px-4 py-2 rounded-full border border-yellow-200">
-                            <div class="flex">
-                                <i class="fas fa-star text-yellow-400 text-sm"></i>
-                                <i class="fas fa-star text-yellow-400 text-sm"></i>
-                                <i class="fas fa-star text-yellow-400 text-sm"></i>
-                                <i class="fas fa-star text-yellow-400 text-sm"></i>
-                                <i class="fas fa-star text-yellow-400 text-sm"></i>
-                            </div>
-                            <span class="text-sm"><strong class="text-gray-900">4.9/5</strong> <span class="text-gray-600">(347 reviews)</span></span>
-                        </div>
-                        <div class="flex items-center gap-2 bg-blue-50 px-4 py-2 rounded-full border border-blue-200">
-                            <i class="fas fa-bolt text-blue-600"></i>
-                            <span class="text-sm font-bold text-blue-700">83 calculations in last hour</span>
-                        </div>
-                    </div>
-                    
-                    <!-- Trust Badges Row -->
-                    <div class="flex justify-center items-center gap-8 mb-6 flex-wrap text-xs text-gray-500">
-                        <div class="flex items-center gap-2">
-                            <i class="fas fa-shield-check text-green-600 text-lg"></i>
-                            <span><strong class="text-gray-900">100% Secure</strong> · SSL Encrypted</span>
-                        </div>
-                        <div class="flex items-center gap-2">
-                            <i class="fas fa-lock text-blue-600 text-lg"></i>
-                            <span><strong class="text-gray-900">GDPR Compliant</strong> · Privacy First</span>
-                        </div>
-                        <div class="flex items-center gap-2">
-                            <i class="fas fa-certificate text-purple-600 text-lg"></i>
-                            <span><strong class="text-gray-900">Verified Data</strong> · OEM Specs</span>
-                        </div>
-                    </div>
-                    
-                    <!-- Scarcity Alert -->
-                    <div class="bg-gradient-to-r from-red-50 to-orange-50 border-2 border-red-200 rounded-2xl p-4 mb-6 animate-pulse">
-                        <div class="flex items-center justify-center gap-3 text-center">
-                            <i class="fas fa-fire text-red-600 text-2xl"></i>
-                            <div>
-                                <div class="font-bold text-red-700 text-lg">Launch Offer Ending Soon!</div>
-                                <div class="text-sm text-gray-700">Premium €4.99/mo → will increase to €9.99 · <strong>423 spots left</strong></div>
-                            </div>
-                            <i class="fas fa-fire text-red-600 text-2xl"></i>
-                        </div>
-                    </div>
-                </div>
-                <div class="flex flex-col sm:flex-row gap-4 justify-center mb-8">
-                    <a href="/app" onclick="event.preventDefault(); window.location.href='/app';" class="px-10 py-5 bg-blue-600 text-white rounded-2xl text-lg font-semibold hover:bg-blue-700 transition-all shadow-lg hover:shadow-xl flex items-center justify-center gap-2 cursor-pointer">
-                        <i class="fas fa-bolt"></i>
-                        <span data-i18n="btnStartFree">Start Gratis - Geen Account Nodig</span>
-                    </a>
-                    <button onclick="showLoginModal()" class="px-10 py-5 bg-white text-gray-900 border-2 border-gray-300 rounded-2xl text-lg font-medium hover:bg-gray-50 transition-all shadow-lg hover:shadow-xl" data-i18n="btnLogin">
-                        <i class="fas fa-sign-in-alt mr-2"></i>Inloggen
-                    </button>
-                </div>
-                
-                <!-- Quick Start Guide Banner -->
-                <div class="max-w-2xl mx-auto mb-20">
-                    <a href="/demo" target="_blank" class="block bg-gradient-to-r from-green-50 to-emerald-50 border-2 border-green-300 rounded-2xl p-6 hover:border-green-400 transition-all group">
-                        <div class="flex items-center gap-4">
-                            <div class="w-12 h-12 bg-green-500 rounded-full flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform">
-                                <i class="fas fa-graduation-cap text-white text-2xl"></i>
-                            </div>
-                            <div class="flex-1 text-left">
-                                <h3 class="text-lg font-bold text-gray-900 mb-1 flex items-center gap-2">
-                                    <span data-i18n="quickGuide">Nieuw hier? Start met onze Snelgids</span>
-                                    <i class="fas fa-arrow-right text-green-600 group-hover:translate-x-1 transition-transform"></i>
-                                </h3>
-                                <p class="text-gray-600 text-sm">Learn how to calculate EV charging in 5 minutes · Step-by-step walkthrough</p>
-                            </div>
-                            <div class="hidden sm:block">
-                                <span class="bg-green-500 text-white px-4 py-2 rounded-full text-sm font-semibold">
-                                    Free Guide
-                                </span>
-                            </div>
-                        </div>
-                    </a>
-                </div>
-            </div>
 
-            <!-- Features Grid -->
-            <div class="grid md:grid-cols-2 gap-6 mb-20 max-w-2xl mx-auto">
-                <div class="bg-white rounded-3xl p-8 border border-gray-200 hover:border-blue-300 transition-all hover:shadow-lg">
-                    <i class="fas fa-search text-4xl text-blue-600 mb-4"></i>
-                    <h3 class="text-xl font-semibold mb-2 text-gray-900" data-i18n="smartSearch">Slim Zoeken</h3>
-                    <p class="text-gray-600" data-i18n="smartSearchDesc">Type en vind je voertuig direct uit 138 EV's</p>
-                </div>
-                <div class="bg-white rounded-3xl p-8 border border-gray-200 hover:border-green-300 transition-all hover:shadow-lg">
-                    <i class="fas fa-euro-sign text-4xl text-green-600 mb-4"></i>
-                    <h3 class="text-xl font-semibold mb-2 text-gray-900" data-i18n="costCalc">Kosten Calculator</h3>
-                    <p class="text-gray-600" data-i18n="costCalcDesc">Bereken je exacte laadkosten per kWh</p>
-                </div>
-            </div>
+    <main class="ev-wrap">
+      <h1 class="ev-h1" data-i18n="h1">Hoeveel km laad je bij?</h1>
+      <p class="ev-sub" data-i18n="sub">Kies je auto, stel in hoe lang je laadt en zie meteen de kilometers.</p>
 
-            <!-- Stats -->
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 max-w-4xl mx-auto mb-20">
-                <div class="text-center">
-                    <div class="text-5xl font-bold text-blue-600 mb-2">138</div>
-                    <div class="text-gray-600 text-sm font-medium" data-i18n="stat1">EV Modellen</div>
-                </div>
-                <div class="text-center">
-                    <div class="text-5xl font-bold text-blue-600 mb-2">40+</div>
-                    <div class="text-gray-600 text-sm font-medium" data-i18n="stat2">Merken</div>
-                </div>
-                <div class="text-center">
-                    <div class="text-5xl font-bold text-green-600 mb-2">100%</div>
-                    <div class="text-gray-600 text-sm font-medium" data-i18n="stat3">Gratis Start</div>
-                </div>
-                <div class="text-center">
-                    <div class="text-5xl font-bold text-blue-600 mb-2">2s</div>
-                    <div class="text-gray-600 text-sm font-medium" data-i18n="stat4">Berekening</div>
-                </div>
-            </div>
-        </div>
-    </section>
-    
-    <!-- CIALDINI MAXIMIZED: Social Proof + Authority + Liking - Testimonials Section -->
-    <section class="py-20 bg-gradient-to-b from-white to-gray-50">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <!-- Header with Authority -->
-            <div class="text-center mb-16">
-                <div class="inline-block mb-4">
-                    <span class="bg-green-100 text-green-700 px-4 py-2 rounded-full text-sm font-semibold border border-green-300">
-                        <i class="fas fa-check-circle mr-2"></i>Trusted by 2,847+ EV Drivers
-                    </span>
-                </div>
-                <h2 class="text-4xl md:text-5xl font-bold text-gray-900 mb-4">Real Stories from Real Drivers</h2>
-                <p class="text-xl text-gray-600 mb-6">Join thousands who switched to smarter EV charging</p>
-                <div class="flex justify-center items-center gap-2 text-yellow-400">
-                    <i class="fas fa-star"></i>
-                    <i class="fas fa-star"></i>
-                    <i class="fas fa-star"></i>
-                    <i class="fas fa-star"></i>
-                    <i class="fas fa-star"></i>
-                    <span class="text-gray-900 font-bold ml-2">4.9/5</span>
-                    <span class="text-gray-600">· 347 reviews</span>
-                </div>
-            </div>
-            
-            <div class="grid md:grid-cols-3 gap-8 mb-12">
-                <!-- Testimonial 1 - DETAILED -->
-                <div class="apple-card rounded-2xl p-6 border-2 border-blue-100 hover:border-blue-300 transition-all hover:shadow-xl">
-                    <div class="flex items-center mb-4">
-                        <img src="https://i.pravatar.cc/64?img=12" class="w-14 h-14 rounded-full mr-3 border-2 border-blue-200" alt="Marc V." />
-                        <div>
-                            <div class="font-bold text-gray-900">Marc Vermeulen</div>
-                            <div class="text-sm text-gray-600">Tesla Model 3 LR · Brussels</div>
-                            <div class="text-xs text-blue-600 font-semibold mt-1">
-                                <i class="fas fa-crown mr-1"></i>Premium Member
-                            </div>
-                        </div>
-                    </div>
-                    <div class="flex mb-3">
-                        <i class="fas fa-star text-yellow-400"></i>
-                        <i class="fas fa-star text-yellow-400"></i>
-                        <i class="fas fa-star text-yellow-400"></i>
-                        <i class="fas fa-star text-yellow-400"></i>
-                        <i class="fas fa-star text-yellow-400"></i>
-                        <span class="text-xs text-gray-500 ml-2">3 days ago</span>
-                    </div>
-                    <p class="text-gray-700 mb-3 font-medium">"Game changer for long trips!"</p>
-                    <p class="text-gray-600 text-sm">"I drive Brussels-Paris monthly. This calculator saves me 30 minutes of planning EVERY trip. The premium access to all Tesla variants is worth 10x the €4.99."</p>
-                    <div class="mt-4 pt-4 border-t border-gray-200 text-xs text-gray-500">
-                        <i class="fas fa-check-circle text-green-600 mr-1"></i>Verified Purchase · Used for 4 months
-                    </div>
-                </div>
-                
-                <!-- Testimonial 2 - DETAILED -->
-                <div class="apple-card rounded-2xl p-6 border-2 border-purple-100 hover:border-purple-300 transition-all hover:shadow-xl">
-                    <div class="flex items-center mb-4">
-                        <img src="https://i.pravatar.cc/64?img=33" class="w-14 h-14 rounded-full mr-3 border-2 border-purple-200" alt="Sophie D." />
-                        <div>
-                            <div class="font-bold text-gray-900">Sophie Dubois</div>
-                            <div class="text-sm text-gray-600">BMW iX xDrive50 · Antwerp</div>
-                            <div class="text-xs text-purple-600 font-semibold mt-1">
-                                <i class="fas fa-crown mr-1"></i>Premium Member
-                            </div>
-                        </div>
-                    </div>
-                    <div class="flex mb-3">
-                        <i class="fas fa-star text-yellow-400"></i>
-                        <i class="fas fa-star text-yellow-400"></i>
-                        <i class="fas fa-star text-yellow-400"></i>
-                        <i class="fas fa-star text-yellow-400"></i>
-                        <i class="fas fa-star text-yellow-400"></i>
-                        <span class="text-xs text-gray-500 ml-2">1 week ago</span>
-                    </div>
-                    <p class="text-gray-700 mb-3 font-medium">"Best €4.99 I spend monthly"</p>
-                    <p class="text-gray-600 text-sm">"As a luxury EV owner, having access to ALL BMW, Mercedes, and Porsche models is non-negotiable. The charging curves are spot-on with real-world data."</p>
-                    <div class="mt-4 pt-4 border-t border-gray-200 text-xs text-gray-500">
-                        <i class="fas fa-check-circle text-green-600 mr-1"></i>Verified Purchase · Used for 6 months
-                    </div>
-                </div>
-                
-                <!-- Testimonial 3 - DETAILED -->
-                <div class="apple-card rounded-2xl p-6 border-2 border-green-100 hover:border-green-300 transition-all hover:shadow-xl">
-                    <div class="flex items-center mb-4">
-                        <img src="https://i.pravatar.cc/64?img=51" class="w-14 h-14 rounded-full mr-3 border-2 border-green-200" alt="Jan P." />
-                        <div>
-                            <div class="font-bold text-gray-900">Jan Peeters</div>
-                            <div class="text-sm text-gray-600">Audi e-tron GT · Ghent</div>
-                            <div class="text-xs text-green-600 font-semibold mt-1">
-                                <i class="fas fa-check mr-1"></i>Free User → Upgraded
-                            </div>
-                        </div>
-                    </div>
-                    <div class="flex mb-3">
-                        <i class="fas fa-star text-yellow-400"></i>
-                        <i class="fas fa-star text-yellow-400"></i>
-                        <i class="fas fa-star text-yellow-400"></i>
-                        <i class="fas fa-star text-yellow-400"></i>
-                        <i class="fas fa-star text-yellow-400"></i>
-                        <span class="text-xs text-gray-500 ml-2">Today</span>
-                    </div>
-                    <p class="text-gray-700 mb-3 font-medium">"Instant results, zero guesswork"</p>
-                    <p class="text-gray-600 text-sm">"Started with free tier, upgraded after 2 days. The speed and accuracy are incredible. I now plan charging stops in seconds, not minutes. My wife uses it too for her Taycan!"</p>
-                    <div class="mt-4 pt-4 border-t border-gray-200 text-xs text-gray-500">
-                        <i class="fas fa-check-circle text-green-600 mr-1"></i>Verified Purchase · Used for 2 months
-                    </div>
-                </div>
-            </div>
-            
-            <!-- Additional Social Proof Stats -->
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-4xl mx-auto">
-                <div class="text-center p-4 bg-white rounded-xl border border-gray-200">
-                    <div class="text-3xl font-bold text-blue-600 mb-1">98%</div>
-                    <div class="text-sm text-gray-600">Would recommend</div>
-                </div>
-                <div class="text-center p-4 bg-white rounded-xl border border-gray-200">
-                    <div class="text-3xl font-bold text-green-600 mb-1">2,847</div>
-                    <div class="text-sm text-gray-600">Active users</div>
-                </div>
-                <div class="text-center p-4 bg-white rounded-xl border border-gray-200">
-                    <div class="text-3xl font-bold text-purple-600 mb-1">85%</div>
-                    <div class="text-sm text-gray-600">Upgrade to Premium</div>
-                </div>
-                <div class="text-center p-4 bg-white rounded-xl border border-gray-200">
-                    <div class="text-3xl font-bold text-orange-600 mb-1">4.2</div>
-                    <div class="text-sm text-gray-600">Avg calculations/week</div>
-                </div>
-            </div>
-        </div>
-    </section>
-    
-    <!-- CIALDINI: Reciprocity - Free Value First -->
-    <section class="py-16 bg-blue-600 text-white">
-        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <h2 class="text-3xl md:text-4xl font-bold mb-4">Try It FREE. No Credit Card Required.</h2>
-            <p class="text-xl text-blue-100 mb-8">Start with 42 popular EV models. Upgrade anytime.</p>
-            <div class="grid md:grid-cols-3 gap-6">
-                <div class="bg-white/10 backdrop-blur rounded-xl p-6 border border-white/20">
-                    <i class="fas fa-gift text-4xl mb-3"></i>
-                    <h3 class="font-bold text-lg mb-2">No Hidden Fees</h3>
-                    <p class="text-blue-100 text-sm">Free tier stays free forever</p>
-                </div>
-                <div class="bg-white/10 backdrop-blur rounded-xl p-6 border border-white/20">
-                    <i class="fas fa-clock text-4xl mb-3"></i>
-                    <h3 class="font-bold text-lg mb-2">Cancel Anytime</h3>
-                    <p class="text-blue-100 text-sm">No contracts or commitments</p>
-                </div>
-                <div class="bg-white/10 backdrop-blur rounded-xl p-6 border border-white/20">
-                    <i class="fas fa-shield-check text-4xl mb-3"></i>
-                    <h3 class="font-bold text-lg mb-2">Secure Payment</h3>
-                    <p class="text-blue-100 text-sm">Powered by Mollie (PCI Level 1)</p>
-                </div>
-            </div>
-        </div>
-    </section>
-    
-    <!-- CIALDINI MAXIMIZED: Scarcity + Authority + Commitment - Premium Pricing Section -->
-    <section class="py-20 bg-gradient-to-b from-gray-50 to-white">
-        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-            <!-- EXTREME Scarcity Banner -->
-            <div class="bg-gradient-to-r from-red-600 via-orange-600 to-red-600 text-white rounded-2xl p-6 mb-8 shadow-2xl border-4 border-red-700">
-                <div class="text-center">
-                    <div class="flex items-center justify-center gap-3 mb-3">
-                        <i class="fas fa-fire text-3xl animate-pulse"></i>
-                        <h3 class="text-2xl md:text-3xl font-bold">🔥 LAUNCH OFFER ENDING SOON 🔥</h3>
-                        <i class="fas fa-fire text-3xl animate-pulse"></i>
-                    </div>
-                    <div class="text-xl font-semibold mb-2">
-                        Premium €4.99/mo → Will increase to €9.99/mo
-                    </div>
-                    <div class="flex items-center justify-center gap-4 flex-wrap text-sm">
-                        <div class="bg-white/20 px-4 py-2 rounded-lg backdrop-blur">
-                            <i class="fas fa-users mr-2"></i><strong>423 spots left</strong> at launch price
-                        </div>
-                        <div class="bg-white/20 px-4 py-2 rounded-lg backdrop-blur">
-                            <i class="fas fa-clock mr-2"></i><strong>67 people</strong> upgraded today
-                        </div>
-                    </div>
-                </div>
-            </div>
-            
-            <div class="text-center mb-12">
-                <h2 class="text-4xl md:text-5xl font-bold text-gray-900 mb-4">Choose Your Plan</h2>
-                <p class="text-xl text-gray-600 mb-4">138+ vehicles. All brands. All variants. Real OEM data.</p>
-                <div class="inline-flex items-center gap-2 text-sm text-gray-600 bg-green-50 px-4 py-2 rounded-full border border-green-200">
-                    <i class="fas fa-check-circle text-green-600"></i>
-                    <span><strong class="text-gray-900">1,847 users</strong> upgraded to Premium this month</span>
-                </div>
-            </div>
-            
-            <div class="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-                <!-- Free Plan -->
-                <div class="apple-card rounded-3xl p-8 border border-gray-300">
-                    <div class="text-center mb-6">
-                        <h3 class="text-2xl font-semibold text-gray-900 mb-2">Free</h3>
-                        <div class="text-4xl font-bold text-gray-900 mb-4">€0<span class="text-xl font-normal text-gray-600">/month</span></div>
-                    </div>
-                    <ul class="space-y-3 mb-8">
-                        <li class="flex items-start">
-                            <i class="fas fa-check text-green-600 mr-3 mt-1"></i>
-                            <span class="text-gray-700">42 popular EV models</span>
-                        </li>
-                        <li class="flex items-start">
-                            <i class="fas fa-check text-green-600 mr-3 mt-1"></i>
-                            <span class="text-gray-700">Basic charging calculator</span>
-                        </li>
-                        <li class="flex items-start">
-                            <i class="fas fa-check text-green-600 mr-3 mt-1"></i>
-                            <span class="text-gray-700">DC & AC charging support</span>
-                        </li>
-                        <li class="flex items-start text-gray-400">
-                            <i class="fas fa-times text-gray-400 mr-3 mt-1"></i>
-                            <span>Access to premium vehicles</span>
-                        </li>
-                        <li class="flex items-start text-gray-400">
-                            <i class="fas fa-times text-gray-400 mr-3 mt-1"></i>
-                            <span>All brands and variants</span>
-                        </li>
-                    </ul>
-                    <button onclick="showRegisterModal()" class="w-full py-3 bg-gray-200 text-gray-700 rounded-xl font-semibold hover:bg-gray-300 transition-colors">
-                        Start Free
-                    </button>
-                </div>
-                
-                <!-- Premium Plan - MAXIMALLY HIGHLIGHTED -->
-                <div class="apple-card rounded-3xl p-8 border-4 border-blue-600 relative shadow-2xl transform scale-105 bg-gradient-to-br from-blue-50 to-purple-50">
-                    <!-- Multiple badges for social proof -->
-                    <div class="absolute -top-4 left-1/2 transform -translate-x-1/2 flex gap-2">
-                        <span class="bg-gradient-to-r from-blue-600 to-purple-600 text-white px-4 py-1 rounded-full text-sm font-semibold shadow-lg">
-                            🏆 MOST POPULAR
-                        </span>
-                    </div>
-                    <div class="absolute -top-2 -right-2 bg-red-600 text-white px-3 py-1 rounded-full text-xs font-bold animate-pulse shadow-lg">
-                        50% OFF
-                    </div>
-                    
-                    <div class="text-center mb-6 mt-6">
-                        <h3 class="text-2xl font-bold text-gray-900 mb-3">Premium</h3>
-                        
-                        <!-- Price Comparison -->
-                        <div class="mb-3">
-                            <div class="text-2xl text-gray-400 line-through mb-1">€9.99</div>
-                            <div class="text-5xl font-bold gradient-text mb-1">€4.99<span class="text-xl font-normal text-gray-600">/month</span></div>
-                            <div class="bg-red-100 text-red-700 px-3 py-1 rounded-full text-sm font-bold inline-block">
-                                <i class="fas fa-fire mr-1"></i>SAVE €60/YEAR
-                            </div>
-                        </div>
-                        
-                        <!-- Urgency Timer -->
-                        <div class="bg-orange-100 border-2 border-orange-300 rounded-xl p-3 mb-3">
-                            <div class="text-xs text-orange-800 font-semibold mb-1">
-                                <i class="fas fa-clock mr-1"></i>Launch price ending soon
-                            </div>
-                            <div class="flex justify-center gap-2 text-orange-900 font-mono text-sm">
-                                <div class="bg-white px-2 py-1 rounded"><strong>3</strong>d</div>
-                                <div class="bg-white px-2 py-1 rounded"><strong>14</strong>h</div>
-                                <div class="bg-white px-2 py-1 rounded"><strong>27</strong>m</div>
-                            </div>
-                        </div>
-                        
-                        <!-- Social Proof -->
-                        <div class="text-xs text-gray-600">
-                            <i class="fas fa-users text-blue-600 mr-1"></i>
-                            <strong>1,847 users</strong> upgraded this month
-                        </div>
-                    </div>
-                    <ul class="space-y-3 mb-8">
-                        <li class="flex items-start">
-                            <i class="fas fa-check text-blue-600 mr-3 mt-1"></i>
-                            <span class="text-gray-700 font-medium">Alle 138+ EV modellen</span>
-                        </li>
-                        <li class="flex items-start">
-                            <i class="fas fa-check text-blue-600 mr-3 mt-1"></i>
-                            <span class="text-gray-700 font-medium">Alle merken (Tesla, BMW, Audi, Mercedes...)</span>
-                        </li>
-                        <li class="flex items-start">
-                            <i class="fas fa-check text-blue-600 mr-3 mt-1"></i>
-                            <span class="text-gray-700 font-medium">Alle varianten en modelljaren</span>
-                        </li>
-                        <li class="flex items-start">
-                            <i class="fas fa-check text-blue-600 mr-3 mt-1"></i>
-                            <span class="text-gray-700 font-medium">New vehicles available first</span>
-                        </li>
-                        <li class="flex items-start">
-                            <i class="fas fa-check text-blue-600 mr-3 mt-1"></i>
-                            <span class="text-gray-700 font-medium">Priority support</span>
-                        </li>
-                    </ul>
-                    <button onclick="showRegisterModal()" class="w-full py-4 gradient-bg text-white rounded-xl font-semibold hover:opacity-90 transition-all shadow-lg hover:shadow-xl">
-                        <i class="fas fa-crown mr-2"></i>Upgrade to Premium
-                    </button>
-                    <div class="mt-4 text-center">
-                        <p class="text-xs text-gray-600">
-                            <i class="fas fa-shield-check text-green-600 mr-1"></i>
-                            Cancel anytime. No commitments.
-                        </p>
-                        <p class="text-xs text-gray-600 mt-1">
-                            <i class="fas fa-users text-blue-600 mr-1"></i>
-                            <strong>487 mensen</strong> werden deze month premium
-                        </p>
-                    </div>
-                </div>
-            </div>
-            
-            <!-- CIALDINI: Authority - Trust Badges -->
-            <div class="mt-16 text-center">
-                <div class="flex justify-center items-center gap-8 flex-wrap text-sm text-gray-600">
-                    <div class="flex items-center gap-2">
-                        <i class="fas fa-lock text-green-600 text-xl"></i>
-                        <span>Secure payment via Mollie</span>
-                    </div>
-                    <div class="flex items-center gap-2">
-                        <i class="fas fa-certificate text-blue-600 text-xl"></i>
-                        <span>SSL secured connection</span>
-                    </div>
-                    <div class="flex items-center gap-2">
-                        <i class="fas fa-award text-yellow-600 text-xl"></i>
-                        <span>4.8/5 average rating</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+      <section class="ev-result" aria-live="polite">
+        <div class="ev-big">+<span id="evKm" style="font-size:64px;font-weight:800;margin:0">--</span><span>km</span></div>
+        <div class="ev-res-sub"><span data-i18n="in">in</span> <span id="evMin">10</span> <span data-i18n="minutes">minuten</span></div>
+        <div class="ev-res-det" id="evDet"></div>
+      </section>
+      <p class="ev-note" data-i18n="note">Schatting op basis van de laadcurve en het gemiddelde verbruik van het model. Echte waarden hangen af van temperatuur, rijstijl en laadpaal.</p>
 
-    <!-- CIALDINI FINAL: Commitment & Consistency - Last Chance CTA -->
-    <section class="py-16 bg-gradient-to-r from-blue-600 via-purple-600 to-blue-600 text-white">
-        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <div class="mb-6">
-                <div class="inline-block bg-white/20 backdrop-blur px-6 py-2 rounded-full text-sm font-bold mb-4 animate-pulse border-2 border-white/30">
-                    <i class="fas fa-fire mr-2"></i>LAST CHANCE: Launch Price Ending Soon
-                </div>
-                <h2 class="text-4xl md:text-5xl font-bold mb-4">Join 2,847+ Smart EV Drivers</h2>
-                <p class="text-xl text-blue-100 mb-6">
-                    Don't miss the €4.99/mo launch price. It will increase to €9.99/mo.
-                </p>
-            </div>
-            
-            <div class="flex flex-col sm:flex-row gap-4 justify-center mb-8">
-                <button onclick="showRegisterModal()" class="px-10 py-5 bg-white text-blue-600 rounded-full text-lg font-bold hover:bg-gray-100 transition-all shadow-2xl hover:shadow-3xl transform hover:scale-105">
-                    <i class="fas fa-rocket mr-2"></i>Start Free Now
-                </button>
-                <button onclick="showLoginModal(); setTimeout(() => { document.querySelector('.premium-badge')?.click() }, 500)" class="px-10 py-5 bg-gradient-to-r from-orange-500 to-red-600 text-white rounded-full text-lg font-bold hover:from-orange-600 hover:to-red-700 transition-all shadow-2xl hover:shadow-3xl transform hover:scale-105 border-2 border-white">
-                    <i class="fas fa-crown mr-2"></i>Get Premium €4.99
-                </button>
-            </div>
-            
-            <!-- Final Social Proof -->
-            <div class="flex flex-wrap items-center justify-center gap-6 text-sm text-blue-100">
-                <div class="flex items-center gap-2">
-                    <i class="fas fa-check-circle"></i>
-                    <span>No credit card for free tier</span>
-                </div>
-                <div class="flex items-center gap-2">
-                    <i class="fas fa-check-circle"></i>
-                    <span>Cancel anytime</span>
-                </div>
-                <div class="flex items-center gap-2">
-                    <i class="fas fa-check-circle"></i>
-                    <span>67 people upgraded today</span>
-                </div>
-            </div>
-        </div>
-    </section>
+      <section class="ev-card">
+        <div class="ev-label"><span data-i18n="car">Auto</span></div>
+        <select id="evVehicle" class="ev-select" aria-label="Auto"><option>...</option></select>
 
-    <!-- Footer - Pensato Branding -->
-    <footer class="py-8 border-t border-gray-200 bg-gradient-to-b from-white to-gray-50">
-        <div class="max-w-7xl mx-auto px-4">
-            <div class="text-center mb-4">
-                <div class="flex items-center justify-center mb-2">
-                    <i class="fas fa-brain text-2xl text-blue-600 mr-2"></i>
-                    <h3 class="text-2xl font-bold text-gray-900">Pensato</h3>
-                </div>
-                <p class="text-sm text-gray-600 mb-3">AI-Powered Solutions</p>
-                <div class="flex items-center justify-center space-x-2 text-xs text-gray-600">
-                    <span>Made in Belgium with</span>
-                    <span class="text-lg" style="color: #000000;">🖤</span>
-                    <span class="text-lg" style="color: #FFD700;">💛</span>
-                    <span class="text-lg" style="color: #EF3340;">❤️</span>
-                </div>
-            </div>
-            <div class="flex justify-center space-x-6 text-xs">
-                <a href="#" class="text-gray-600 hover:text-blue-600 transition-colors">Privacy</a>
-                <a href="#" class="text-gray-600 hover:text-blue-600 transition-colors">Terms</a>
-                <a href="#" class="text-gray-600 hover:text-blue-600 transition-colors">Contact</a>
-            </div>
+        <div class="ev-label"><span data-i18n="battery">Batterij nu</span><b id="evSocVal">20%</b></div>
+        <input id="evSoc" class="ev-range" type="range" min="0" max="95" value="20" step="1">
+
+        <div class="ev-label"><span data-i18n="charger">Laadpaal</span></div>
+        <div class="ev-chips" id="evChargers">
+          <button class="ev-chip" data-kw="11">11<small data-i18n="ac">thuis / AC</small></button>
+          <button class="ev-chip on" data-kw="50">50<small data-i18n="fast">snel</small></button>
+          <button class="ev-chip" data-kw="150">150<small data-i18n="faster">sneller</small></button>
+          <button class="ev-chip" data-kw="350">350<small data-i18n="ultra">ultra</small></button>
         </div>
-    </footer>
+
+        <div class="ev-label"><span data-i18n="time">Laadtijd</span></div>
+        <div class="ev-chips" id="evTimes">
+          <button class="ev-chip" data-min="5">5<small>min</small></button>
+          <button class="ev-chip on" data-min="10">10<small>min</small></button>
+          <button class="ev-chip" data-min="20">20<small>min</small></button>
+          <button class="ev-chip" data-min="30">30<small>min</small></button>
+        </div>
+        <div id="evError" data-i18n="err">De voertuigen konden niet geladen worden. Probeer later opnieuw.</div>
+      </section>
+
+
+
+      <h2 class="ev-h2" data-i18n="more">Meer uit de calculator halen</h2>
+      <div class="ev-plans">
+        <div class="ev-card ev-plan">
+          <h3>Gratis</h3>
+          <div class="ev-price">€0 <small data-i18n="perMonth">/ maand</small></div>
+          <ul><li data-i18n="f1">42 populaire EV-modellen</li><li data-i18n="f2">Basiscalculator voor DC en AC laden</li></ul>
+          <button class="ev-btn ghost" onclick="showRegisterModal()" data-i18n="startFree">Gratis starten</button>
+        </div>
+        <div class="ev-card ev-plan">
+          <h3>Premium</h3>
+          <div class="ev-price">€4,99 <small data-i18n="perMonth">/ maand</small></div>
+          <ul><li data-i18n="p1">Alle 138+ EV-modellen, alle merken en varianten</li><li data-i18n="p2">Nieuwe voertuigen als eerste</li><li data-i18n="p3">Prioritaire support, opzegbaar wanneer je wil</li></ul>
+          <button class="ev-btn" onclick="showRegisterModal()" data-i18n="goPremium">Premium nemen</button>
+        </div>
+      </div>
+      <p class="ev-note" style="text-align:center;margin-top:14px"><a href="/app" style="color:var(--accent)" data-i18n="openApp">Al een account? Open de volledige calculator</a></p>
+
+      <footer class="ev-foot">Pensato · Made in Belgium · <a href="#">Privacy</a> · <a href="#">Terms</a> · <a href="#">Contact</a></footer>
+    </main>
 
     <!-- Login Modal -->
     <div id="loginModal" class="hidden fixed inset-0 bg-black/60 backdrop-blur-md z-50 flex items-center justify-center p-4">
@@ -1174,196 +451,115 @@ app.get('/', (c) => {
         });
     </script>
 
-    <!-- Multilingual Translation System -->
     <script>
-        // Translation dictionary
-        const translations = {
-            en: {
-                heroTitle1: 'Calculate EV Charging Speed',
-                heroTitle2: 'In Seconds',
-                heroSubtitle: 'The most advanced EV charging calculator with 138+ vehicles, real-time cost calculation and charging curves. 100% free to start!',
-                btnStartFree: 'Start Free - No Account Needed',
-                btnLogin: 'Login',
-                btnSignup: 'Sign up free',
-                quickGuide: 'New here? Start with our Quick Guide',
-                smartSearch: 'Smart Search',
-                smartSearchDesc: 'Type and find your vehicle instantly from 138 EVs',
-                costCalc: 'Cost Calculator',
-                costCalcDesc: 'Calculate your exact charging costs per kWh',
-                stat1: 'EV Models',
-                stat2: 'Brands',
-                stat3: 'Free Start',
-                stat4: 'Calculation',
-                phrases: [
-                    { line1: 'Calculate EV Charging Speed', line2: 'In Seconds' },
-                    { line1: 'Plan Your EV Journey', line2: 'Smart and Reliable' },
-                    { line1: 'Compare 138 Vehicles', line2: 'Find Your Perfect Match' },
-                    { line1: 'Optimize Charging Costs', line2: 'Save Time and Money' }
-                ]
-            },
-            nl: {
-                heroTitle1: 'Bereken Je EV Laadsnelheid',
-                heroTitle2: 'In Seconden',
-                heroSubtitle: 'De meest geavanceerde EV laadcalculator met 138+ voertuigen, real-time kosten berekening en charging curves. 100% gratis te starten!',
-                btnStartFree: 'Start Gratis - Geen Account Nodig',
-                btnLogin: 'Inloggen',
-                btnSignup: 'Gratis aanmelden',
-                quickGuide: 'Nieuw hier? Start met onze Snelgids',
-                smartSearch: 'Slim Zoeken',
-                smartSearchDesc: 'Type en vind je voertuig direct uit 138 EV\\'s',
-                costCalc: 'Kosten Calculator',
-                costCalcDesc: 'Bereken je exacte laadkosten per kWh',
-                stat1: 'EV Modellen',
-                stat2: 'Merken',
-                stat3: 'Gratis Start',
-                stat4: 'Berekening',
-                phrases: [
-                    { line1: 'Bereken Je EV Laadsnelheid', line2: 'In Seconden' },
-                    { line1: 'Plan Je EV Reis', line2: 'Slim en Betrouwbaar' },
-                    { line1: 'Vergelijk 138 Voertuigen', line2: 'Vind Je Perfecte Match' },
-                    { line1: 'Optimaliseer Laadkosten', line2: 'Bespaar Tijd en Geld' }
-                ]
-            },
-            fr: {
-                heroTitle1: 'Calculer la Vitesse de Charge EV',
-                heroTitle2: 'En Secondes',
-                heroSubtitle: 'Le calculateur de charge EV le plus avancé avec 138+ véhicules, calcul des coûts en temps réel et courbes de charge. 100% gratuit pour commencer!',
-                btnStartFree: 'Commencer Gratuit - Aucun Compte Requis',
-                btnLogin: 'Connexion',
-                btnSignup: 'S\\'inscrire gratuitement',
-                quickGuide: 'Nouveau ici? Commencez avec notre Guide Rapide',
-                smartSearch: 'Recherche Intelligente',
-                smartSearchDesc: 'Tapez et trouvez votre véhicule instantanément parmi 138 VE',
-                costCalc: 'Calculateur de Coûts',
-                costCalcDesc: 'Calculez vos coûts de charge exacts par kWh',
-                stat1: 'Modèles EV',
-                stat2: 'Marques',
-                stat3: 'Démarrage Gratuit',
-                stat4: 'Calcul',
-                phrases: [
-                    { line1: 'Calculer la Vitesse de Charge EV', line2: 'En Secondes' },
-                    { line1: 'Planifier Votre Voyage EV', line2: 'Intelligent et Fiable' },
-                    { line1: 'Comparer 138 Véhicules', line2: 'Trouvez Votre Match Parfait' },
-                    { line1: 'Optimiser les Coûts de Charge', line2: 'Économiser Temps et Argent' }
-                ]
-            }
-        };
-        
-        // Set language function
-        function setLanguage(lang) {
-            // Save to localStorage
-            localStorage.setItem('language', lang);
-            
-            // Update UI
-            updateLanguageUI(lang);
-            
-            // Update active button
-            document.querySelectorAll('.lang-btn').forEach(btn => {
-                btn.classList.remove('bg-white', 'dark:bg-gray-700');
-                btn.classList.add('hover:bg-white', 'dark:hover:bg-gray-700');
-            });
-            document.querySelector(\`.lang-\${lang}\`).classList.add('bg-white', 'dark:bg-gray-700');
-            document.querySelector(\`.lang-\${lang}\`).classList.remove('hover:bg-white', 'dark:hover:bg-gray-700');
+    (function () {
+      var T = {
+        nl: { login: "Inloggen", h1: "Hoeveel km laad je bij?", sub: "Kies je auto, stel in hoe lang je laadt en zie meteen de kilometers.", car: "Auto", battery: "Batterij nu", charger: "Laadpaal (kW)", ac: "thuis / AC", fast: "snel", faster: "sneller", ultra: "ultra", time: "Laadtijd", err: "De voertuigen konden niet geladen worden. Probeer later opnieuw.", "in": "in", minutes: "minuten", note: "Schatting op basis van de laadcurve en het gemiddelde verbruik van het model. Echte waarden hangen af van temperatuur, rijstijl en laadpaal.", more: "Meer uit de calculator halen", perMonth: "/ maand", f1: "42 populaire EV-modellen", f2: "Basiscalculator voor DC en AC laden", startFree: "Gratis starten", p1: "Alle 138+ EV-modellen, alle merken en varianten", p2: "Nieuwe voertuigen als eerste", p3: "Prioritaire support, opzegbaar wanneer je wil", goPremium: "Premium nemen", openApp: "Al een account? Open de volledige calculator", perHour: "per uur", battTo: "Batterij", power: "laadvermogen", limitedBy: "begrensd door de auto", more_cars: "Meer auto's met Premium" },
+        en: { login: "Log in", h1: "How many km do you add?", sub: "Pick your car, set how long you charge and see the kilometres right away.", car: "Car", battery: "Battery now", charger: "Charger (kW)", ac: "home / AC", fast: "fast", faster: "faster", ultra: "ultra", time: "Charging time", err: "The vehicles could not be loaded. Please try again later.", "in": "in", minutes: "minutes", note: "Estimate based on the model's charging curve and average consumption. Real values depend on temperature, driving style and the charger.", more: "Get more from the calculator", perMonth: "/ month", f1: "42 popular EV models", f2: "Basic calculator for DC and AC charging", startFree: "Start free", p1: "All 138+ EV models, all brands and variants", p2: "New vehicles first", p3: "Priority support, cancel any time", goPremium: "Go Premium", openApp: "Already have an account? Open the full calculator", perHour: "per hour", battTo: "Battery", power: "charging power", limitedBy: "limited by the car", more_cars: "More cars with Premium" },
+        fr: { login: "Connexion", h1: "Combien de km ajoutez-vous ?", sub: "Choisissez votre voiture, la durée de charge et voyez tout de suite les kilomètres.", car: "Voiture", battery: "Batterie actuelle", charger: "Borne (kW)", ac: "maison / AC", fast: "rapide", faster: "plus rapide", ultra: "ultra", time: "Durée de charge", err: "Impossible de charger les véhicules. Réessayez plus tard.", "in": "en", minutes: "minutes", note: "Estimation basée sur la courbe de charge et la consommation moyenne du modèle. Les valeurs réelles dépendent de la température, du style de conduite et de la borne.", more: "Tirer plus de la calculatrice", perMonth: "/ mois", f1: "42 modèles EV populaires", f2: "Calculatrice de base pour la charge DC et AC", startFree: "Commencer gratuitement", p1: "Plus de 138 modèles EV, toutes marques et variantes", p2: "Nouveaux véhicules en premier", p3: "Support prioritaire, résiliable à tout moment", goPremium: "Passer à Premium", openApp: "Déjà un compte ? Ouvrir la calculatrice complète", perHour: "par heure", battTo: "Batterie", power: "puissance de charge", limitedBy: "limitée par la voiture", more_cars: "Plus de voitures avec Premium" }
+      };
+      var LANGS = ["en", "nl", "fr"], lang = "nl", vehicles = [], sel = null, kw = 50, mins = 10, soc = 20;
+      function $(id) { return document.getElementById(id); }
+      function tt(k) { return (T[lang] && T[lang][k]) || k; }
+      window.setLanguage = function (l) {
+        if (LANGS.indexOf(l) < 0) l = "nl";
+        lang = l;
+        try { localStorage.setItem("language", l); } catch (e) {}
+        document.documentElement.setAttribute("lang", l);
+        document.querySelectorAll("[data-i18n]").forEach(function (el) { var k = el.getAttribute("data-i18n"); if (T[l][k]) el.textContent = T[l][k]; });
+        document.querySelectorAll(".lang-btn").forEach(function (b) { b.classList.remove("active-lang"); });
+        var a = document.querySelector(".lang-" + l); if (a) a.classList.add("active-lang");
+        render();
+      };
+      function setTheme(t) {
+        document.documentElement.setAttribute("data-theme", t);
+        try { localStorage.setItem("theme", t); } catch (e) {}
+        var d = document.querySelector(".dark-mode-icon"), s = document.querySelector(".light-mode-icon");
+        if (d && s) { d.style.display = t === "dark" ? "none" : ""; s.style.display = t === "dark" ? "" : "none"; }
+      }
+      window.toggleDarkMode = function () { setTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark"); };
+
+      function curvePower(v, s) {
+        var c = null;
+        try { c = v.charging_curve_data ? JSON.parse(v.charging_curve_data).curve : null; } catch (e) {}
+        var max = v.max_dc_charging_kw || 50;
+        if (!c || !c.length) return max;
+        if (s <= c[0].soc) return c[0].kw;
+        for (var i = 0; i < c.length - 1; i++) {
+          if (s >= c[i].soc && s < c[i + 1].soc) { return c[i].kw + (c[i + 1].kw - c[i].kw) * (s - c[i].soc) / (c[i + 1].soc - c[i].soc); }
         }
-        
-        // Update UI with translations
-        function updateLanguageUI(lang) {
-            const t = translations[lang];
-            
-            // Update hero titles
-            document.getElementById('typewriter1').textContent = t.heroTitle1;
-            document.getElementById('typewriter2').textContent = t.heroTitle2;
-            
-            // Update subtitle
-            const subtitle = document.querySelector('[data-i18n="heroSubtitle"]');
-            if (subtitle) subtitle.innerHTML = t.heroSubtitle;
-            
-            // Update buttons
-            const btnStartFree = document.querySelector('[data-i18n="btnStartFree"]');
-            if (btnStartFree) btnStartFree.textContent = t.btnStartFree;
-            
-            const btnLogin = document.querySelector('[data-i18n="btnLogin"]');
-            if (btnLogin) btnLogin.innerHTML = '<i class="fas fa-sign-in-alt mr-2"></i>' + t.btnLogin;
-            
-            // Update stats
-            const stats = document.querySelectorAll('[data-i18n^="stat"]');
-            stats.forEach(stat => {
-                const key = stat.getAttribute('data-i18n');
-                if (t[key]) stat.textContent = t[key];
-            });
-            
-            // Update feature cards
-            const smartSearch = document.querySelector('[data-i18n="smartSearch"]');
-            if (smartSearch) smartSearch.textContent = t.smartSearch;
-            
-            const smartSearchDesc = document.querySelector('[data-i18n="smartSearchDesc"]');
-            if (smartSearchDesc) smartSearchDesc.textContent = t.smartSearchDesc;
-            
-            const costCalc = document.querySelector('[data-i18n="costCalc"]');
-            if (costCalc) costCalc.textContent = t.costCalc;
-            
-            const costCalcDesc = document.querySelector('[data-i18n="costCalcDesc"]');
-            if (costCalcDesc) costCalcDesc.textContent = t.costCalcDesc;
-            
-            // Update quick guide
-            const quickGuide = document.querySelector('[data-i18n="quickGuide"]');
-            if (quickGuide) quickGuide.textContent = t.quickGuide;
-            
-            // Update typewriter phrases
-            window.translatedPhrases = t.phrases;
+        return c[c.length - 1].kw;
+      }
+      function simulate(v, startSoc, chargerKw, minutes) {
+        var cap = v.usable_capacity_kwh || v.battery_capacity_kwh || 60, cons = v.avg_consumption_kwh_per_100km || 18;
+        var s = startSoc, e = 0, steps = minutes * 4, dt = 1 / 240, first = 0;
+        for (var i = 0; i < steps; i++) {
+          var p = Math.min(chargerKw, curvePower(v, s));
+          if (chargerKw <= 22 && v.max_ac_charging_kw) p = Math.min(p, v.max_ac_charging_kw);
+          if (i === 0) first = p;
+          var add = p * dt; var room = cap * (100 - s) / 100; if (add > room) add = room;
+          e += add; s += add / cap * 100; if (s >= 100) break;
         }
-        
-        // Load saved language on page load
-        (function() {
-            const savedLang = localStorage.getItem('language') || 'nl'; // Default to Dutch
-            setLanguage(savedLang);
-        })();
-    </script>
-    
-    <!-- Dark Mode Toggle Script -->
-    <script>
-        // Dark mode toggle function
-        function toggleDarkMode() {
-            const html = document.documentElement;
-            const currentTheme = html.getAttribute('data-theme');
-            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
-            
-            html.setAttribute('data-theme', newTheme);
-            localStorage.setItem('theme', newTheme);
-            
-            // Toggle icons
-            const darkIcon = document.querySelector('.dark-mode-icon');
-            const lightIcon = document.querySelector('.light-mode-icon');
-            
-            if (newTheme === 'dark') {
-                darkIcon.classList.add('hidden');
-                lightIcon.classList.remove('hidden');
-            } else {
-                darkIcon.classList.remove('hidden');
-                lightIcon.classList.add('hidden');
-            }
-        }
-        
-        // Load saved theme on page load
-        (function() {
-            const savedTheme = localStorage.getItem('theme') || 'light';
-            document.documentElement.setAttribute('data-theme', savedTheme);
-            
-            if (savedTheme === 'dark') {
-                const darkIcon = document.querySelector('.dark-mode-icon');
-                const lightIcon = document.querySelector('.light-mode-icon');
-                if (darkIcon && lightIcon) {
-                    darkIcon.classList.add('hidden');
-                    lightIcon.classList.remove('hidden');
-                }
-            }
-        })();
+        return { km: e / cons * 100, endSoc: s, kwh: e, firstKw: first, kmPerHour: first / cons * 100 };
+      }
+      function render() {
+        if (!sel) return;
+        var r = simulate(sel, soc, kw, mins);
+        $("evKm").textContent = Math.round(r.km);
+        $("evMin").textContent = mins;
+        $("evSocVal").textContent = soc + "%";
+        $("evDet").textContent = tt("battTo") + " " + soc + "% → " + Math.round(r.endSoc) + "% · " + tt("power") + " " + Math.round(r.firstKw) + " kW" + (r.firstKw + 0.5 < kw ? " (" + tt("limitedBy") + ")" : "") + " · ≈ " + Math.round(r.kmPerHour) + " km " + tt("perHour");
+      }
+      function fillVehicles() {
+        var s = $("evVehicle"), by = {};
+        vehicles.forEach(function (v) { (by[v.make] = by[v.make] || []).push(v); });
+        s.innerHTML = "";
+        Object.keys(by).sort().forEach(function (m) {
+          var g = document.createElement("optgroup"); g.label = m;
+          by[m].sort(function (a, b) { return (a.model + a.variant).localeCompare(b.model + b.variant); }).forEach(function (v) {
+            var o = document.createElement("option"); o.value = v.id;
+            o.textContent = m + " " + v.model + (v.variant ? " " + v.variant : "") + (v.year ? " (" + v.year + ")" : "");
+            g.appendChild(o);
+          });
+          s.appendChild(g);
+        });
+        var saved = null; try { saved = localStorage.getItem("evVehicle"); } catch (e) {}
+        var pick = vehicles.filter(function (v) { return String(v.id) === saved; })[0] || vehicles.filter(function (v) { return /tesla/i.test(v.make) && /model 3/i.test(v.model); })[0] || vehicles[0];
+        if (pick) { s.value = pick.id; sel = pick; }
+        render();
+      }
+      $("evVehicle").addEventListener("change", function (e) {
+        sel = vehicles.filter(function (v) { return String(v.id) === e.target.value; })[0];
+        try { localStorage.setItem("evVehicle", e.target.value); } catch (x) {}
+        render();
+      });
+      $("evSoc").addEventListener("input", function (e) { soc = parseInt(e.target.value, 10); render(); });
+      function chips(id, attr, cb) {
+        $(id).addEventListener("click", function (e) {
+          var b = e.target.closest(".ev-chip"); if (!b) return;
+          $(id).querySelectorAll(".ev-chip").forEach(function (x) { x.classList.remove("on"); });
+          b.classList.add("on"); cb(parseInt(b.getAttribute(attr), 10)); render();
+        });
+      }
+      chips("evChargers", "data-kw", function (v) { kw = v; });
+      chips("evTimes", "data-min", function (v) { mins = v; });
+
+      var th = "light", lg = "nl";
+      try { th = localStorage.getItem("theme") || "light"; lg = localStorage.getItem("language") || "nl"; } catch (e) {}
+      setTheme(th); window.setLanguage(lg);
+      fetch("/api/vehicles", { credentials: "include" }).then(function (r) { return r.json(); }).then(function (d) {
+        var all = (d && d.vehicles) || [];
+        vehicles = all.filter(function (v) { return !v.is_premium; });
+        if (!vehicles.length) vehicles = all;
+        if (!vehicles.length) throw new Error("empty");
+        fillVehicles();
+      }).catch(function () { $("evError").style.display = "block"; });
+    })();
     </script>
 </body>
 </html>
   `)
 })
-
 // ============================================
 // API ROUTES
 // ============================================
