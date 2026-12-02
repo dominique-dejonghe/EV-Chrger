@@ -3195,7 +3195,7 @@ app.get('/app', optionalAuthMiddleware, (c) => {
   const user = c.get('user')
   return c.html(`
 <!DOCTYPE html>
-<html lang="en">
+<html lang="nl" data-theme="light">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -4315,6 +4315,7 @@ app.get('/app', optionalAuthMiddleware, (c) => {
     
     
     <script src="/static/app.js"></script>
+    <script src="/static/app-theme.js"></script>
 </body>
 </html>
   `)
