@@ -128,21 +128,11 @@ app.get('/', (c) => {
         <div class="ev-label"><span data-i18n="battery">Batterij nu</span><b id="evSocVal">20%</b></div>
         <input id="evSoc" class="ev-range" type="range" min="0" max="95" value="20" step="1">
 
-        <div class="ev-label"><span data-i18n="charger">Laadpaal</span></div>
-        <div class="ev-chips" id="evChargers">
-          <button class="ev-chip" data-kw="11">11<small data-i18n="ac">thuis / AC</small></button>
-          <button class="ev-chip on" data-kw="50">50<small data-i18n="fast">snel</small></button>
-          <button class="ev-chip" data-kw="150">150<small data-i18n="faster">sneller</small></button>
-          <button class="ev-chip" data-kw="350">350<small data-i18n="ultra">ultra</small></button>
-        </div>
+        <div class="ev-label"><span data-i18n="charger">Laadpaal</span><b id="evKwVal">50 kW</b></div>
+        <input id="evKwR" class="ev-range" type="range" min="3" max="350" value="50" step="1" aria-label="kW">
 
-        <div class="ev-label"><span data-i18n="time">Laadtijd</span></div>
-        <div class="ev-chips" id="evTimes">
-          <button class="ev-chip" data-min="5">5<small>min</small></button>
-          <button class="ev-chip on" data-min="10">10<small>min</small></button>
-          <button class="ev-chip" data-min="20">20<small>min</small></button>
-          <button class="ev-chip" data-min="30">30<small>min</small></button>
-        </div>
+        <div class="ev-label"><span data-i18n="time">Laadtijd</span><b id="evMinVal">10 min</b></div>
+        <input id="evMinR" class="ev-range" type="range" min="1" max="60" value="10" step="1" aria-label="min">
         <div id="evError" data-i18n="err">De voertuigen konden niet geladen worden. Probeer later opnieuw.</div>
       </section>
 
@@ -508,6 +498,8 @@ app.get('/', (c) => {
         $("evKm").textContent = Math.round(r.km);
         $("evMin").textContent = mins;
         $("evSocVal").textContent = soc + "%";
+        $("evKwVal").textContent = kw + " kW";
+        $("evMinVal").textContent = mins + " min";
         $("evDet").textContent = tt("battTo") + " " + soc + "% → " + Math.round(r.endSoc) + "% · " + tt("power") + " " + Math.round(r.firstKw) + " kW" + (r.firstKw + 0.5 < kw ? " (" + tt("limitedBy") + ")" : "") + " · ≈ " + Math.round(r.kmPerHour) + " km " + tt("perHour");
       }
       function fillVehicles() {
@@ -541,8 +533,8 @@ app.get('/', (c) => {
           b.classList.add("on"); cb(parseInt(b.getAttribute(attr), 10)); render();
         });
       }
-      chips("evChargers", "data-kw", function (v) { kw = v; });
-      chips("evTimes", "data-min", function (v) { mins = v; });
+      $("evKwR").addEventListener("input", function (e) { kw = parseInt(e.target.value, 10); render(); });
+      $("evMinR").addEventListener("input", function (e) { mins = parseInt(e.target.value, 10); render(); });
 
       var th = "light", lg = "nl";
       try { th = localStorage.getItem("theme") || "light"; lg = localStorage.getItem("language") || "nl"; } catch (e) {}
