@@ -191,6 +191,13 @@ app.get('/', (c) => {
       [data-theme="dark"] .bg-green-100 *, [data-theme="dark"] .bg-yellow-50 * { color: inherit !important; }
       [data-theme="dark"] .text-yellow-700, [data-theme="dark"] .text-green-700 { color: inherit !important; }
       [data-theme="dark"] h1 { color: #fff !important; }
+      /* Dark theme: social proof pills keep readable text */
+      [data-theme="dark"] .bg-green-50 { background-color: rgba(34,197,94,0.18) !important; border-color: rgba(34,197,94,0.5) !important; }
+      [data-theme="dark"] .bg-green-50 .text-green-700 { color: #bbf7d0 !important; }
+      [data-theme="dark"] .bg-green-50 .text-gray-600 { color: #e5e7eb !important; }
+      [data-theme="dark"] .bg-blue-50 { background-color: rgba(59,130,246,0.2) !important; border-color: rgba(96,165,250,0.5) !important; }
+      [data-theme="dark"] .bg-blue-50 .text-blue-700 { color: #bfdbfe !important; }
+      [data-theme="dark"] .bg-yellow-50 .text-gray-900, [data-theme="dark"] .bg-yellow-50 .text-gray-600 { color: #fef3c7 !important; }
       /* Headline: keep descenders (y, g) from being clipped */
       .typewriter-line { padding-bottom: 0.15em; }
     </style>
@@ -234,7 +241,7 @@ app.get('/', (c) => {
                     <img src="https://cdn.simpleicons.org/hyundai/002C5F" alt="Hyundai" class="brand-logo" />
                     <img src="https://cdn.simpleicons.org/kia/05141F" alt="Kia" class="brand-logo" />
                     <img src="https://cdn.simpleicons.org/nissan/C3002F" alt="Nissan" class="brand-logo" />
-                    <img src="https://cdn.simpleicons.org/renault/FFCC00" alt="Renault" class="brand-logo" />
+                    <img src="https://cdn.simpleicons.org/renault/000000" alt="Renault" class="brand-logo" />
                     <img src="https://cdn.simpleicons.org/peugeot/000000" alt="Peugeot" class="brand-logo" />
                     <img src="https://cdn.simpleicons.org/ford/00274D" alt="Ford" class="brand-logo" />
                     <img src="https://cdn.simpleicons.org/volvo/000000" alt="Volvo" class="brand-logo" />
@@ -249,7 +256,7 @@ app.get('/', (c) => {
                     <img src="https://cdn.simpleicons.org/hyundai/002C5F" alt="Hyundai" class="brand-logo" />
                     <img src="https://cdn.simpleicons.org/kia/05141F" alt="Kia" class="brand-logo" />
                     <img src="https://cdn.simpleicons.org/nissan/C3002F" alt="Nissan" class="brand-logo" />
-                    <img src="https://cdn.simpleicons.org/renault/FFCC00" alt="Renault" class="brand-logo" />
+                    <img src="https://cdn.simpleicons.org/renault/000000" alt="Renault" class="brand-logo" />
                     <img src="https://cdn.simpleicons.org/peugeot/000000" alt="Peugeot" class="brand-logo" />
                     <img src="https://cdn.simpleicons.org/ford/00274D" alt="Ford" class="brand-logo" />
                     <img src="https://cdn.simpleicons.org/volvo/000000" alt="Volvo" class="brand-logo" />
