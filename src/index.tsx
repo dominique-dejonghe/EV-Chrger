@@ -154,15 +154,17 @@ app.get('/', (c) => {
       <div class="ev-plans">
         <div class="ev-card ev-plan">
           <h3>Gratis</h3>
-          <div class="ev-price">€0 <small data-i18n="perMonth">/ maand</small></div>
+          <div class="ev-price">€0</div>
           <ul><li data-i18n="f1">42 populaire EV-modellen</li><li data-i18n="f2">Basiscalculator voor DC en AC laden</li></ul>
           <button class="ev-btn ghost" onclick="showRegisterModal()" data-i18n="startFree">Gratis starten</button>
         </div>
         <div class="ev-card ev-plan">
           <h3>Premium</h3>
-          <div class="ev-price">€4,99 <small data-i18n="perMonth">/ maand</small></div>
-          <ul><li data-i18n="p1">Alle 138+ EV-modellen, alle merken en varianten</li><li data-i18n="p2">Nieuwe voertuigen als eerste</li><li data-i18n="p3">Prioritaire support, opzegbaar wanneer je wil</li></ul>
+          <div class="ev-price"><span id="evPremPrice">€7,99</span> <small data-i18n="once">eenmalig</small></div>
+          <p class="ev-note" id="evIntro" data-i18n="intro">Introductieprijs tot en met 31 december 2026. Vanaf 1 januari 2027: €14,99.</p>
+          <ul><li data-i18n="p1">Alle 138+ EV-modellen, alle merken en varianten</li><li data-i18n="p2">Nieuwe voertuigen als eerste</li><li data-i18n="p3">Eenmalig betalen, geen abonnement</li></ul>
           <button class="ev-btn" onclick="showRegisterModal()" data-i18n="goPremium">Premium nemen</button>
+          <p class="ev-note" style="font-size:12px;margin-top:10px" data-i18n="legal">Bij betaling vraag je directe toegang tot deze digitale dienst en doe je afstand van je herroepingsrecht van 14 dagen.</p>
         </div>
       </div>
       <p class="ev-note" style="text-align:center;margin-top:14px"><a href="/app" style="color:var(--accent)" data-i18n="openApp">Al een account? Open de volledige calculator</a></p>
@@ -456,9 +458,9 @@ app.get('/', (c) => {
     <script>
     (function () {
       var T = {
-        nl: { login: "Inloggen", h1: "Hoeveel km laad je bij?", sub: "Kies je auto, stel in hoe lang je laadt en zie meteen de kilometers.", car: "Auto", battery: "Batterij nu", charger: "Laadpaal (kW)", ac: "thuis / AC", fast: "snel", faster: "sneller", ultra: "ultra", time: "Laadtijd", err: "De voertuigen konden niet geladen worden. Probeer later opnieuw.", "in": "in", minutes: "minuten", note: "Schatting op basis van de laadcurve en het gemiddelde verbruik van het model. Echte waarden hangen af van temperatuur, rijstijl en laadpaal.", more: "Meer uit de calculator halen", perMonth: "/ maand", f1: "42 populaire EV-modellen", f2: "Basiscalculator voor DC en AC laden", startFree: "Gratis starten", p1: "Alle 138+ EV-modellen, alle merken en varianten", p2: "Nieuwe voertuigen als eerste", p3: "Prioritaire support, opzegbaar wanneer je wil", goPremium: "Premium nemen", openApp: "Al een account? Open de volledige calculator", perHour: "per uur", battTo: "Batterij", power: "laadvermogen", limitedBy: "begrensd door de auto", more_cars: "Meer auto's met Premium" },
-        en: { login: "Log in", h1: "How many km do you add?", sub: "Pick your car, set how long you charge and see the kilometres right away.", car: "Car", battery: "Battery now", charger: "Charger (kW)", ac: "home / AC", fast: "fast", faster: "faster", ultra: "ultra", time: "Charging time", err: "The vehicles could not be loaded. Please try again later.", "in": "in", minutes: "minutes", note: "Estimate based on the model's charging curve and average consumption. Real values depend on temperature, driving style and the charger.", more: "Get more from the calculator", perMonth: "/ month", f1: "42 popular EV models", f2: "Basic calculator for DC and AC charging", startFree: "Start free", p1: "All 138+ EV models, all brands and variants", p2: "New vehicles first", p3: "Priority support, cancel any time", goPremium: "Go Premium", openApp: "Already have an account? Open the full calculator", perHour: "per hour", battTo: "Battery", power: "charging power", limitedBy: "limited by the car", more_cars: "More cars with Premium" },
-        fr: { login: "Connexion", h1: "Combien de km ajoutez-vous ?", sub: "Choisissez votre voiture, la durée de charge et voyez tout de suite les kilomètres.", car: "Voiture", battery: "Batterie actuelle", charger: "Borne (kW)", ac: "maison / AC", fast: "rapide", faster: "plus rapide", ultra: "ultra", time: "Durée de charge", err: "Impossible de charger les véhicules. Réessayez plus tard.", "in": "en", minutes: "minutes", note: "Estimation basée sur la courbe de charge et la consommation moyenne du modèle. Les valeurs réelles dépendent de la température, du style de conduite et de la borne.", more: "Tirer plus de la calculatrice", perMonth: "/ mois", f1: "42 modèles EV populaires", f2: "Calculatrice de base pour la charge DC et AC", startFree: "Commencer gratuitement", p1: "Plus de 138 modèles EV, toutes marques et variantes", p2: "Nouveaux véhicules en premier", p3: "Support prioritaire, résiliable à tout moment", goPremium: "Passer à Premium", openApp: "Déjà un compte ? Ouvrir la calculatrice complète", perHour: "par heure", battTo: "Batterie", power: "puissance de charge", limitedBy: "limitée par la voiture", more_cars: "Plus de voitures avec Premium" }
+        nl: { login: "Inloggen", h1: "Hoeveel km laad je bij?", sub: "Kies je auto, stel in hoe lang je laadt en zie meteen de kilometers.", car: "Auto", battery: "Batterij nu", charger: "Laadpaal (kW)", ac: "thuis / AC", fast: "snel", faster: "sneller", ultra: "ultra", time: "Laadtijd", err: "De voertuigen konden niet geladen worden. Probeer later opnieuw.", "in": "in", minutes: "minuten", note: "Schatting op basis van de laadcurve en het gemiddelde verbruik van het model. Echte waarden hangen af van temperatuur, rijstijl en laadpaal.", more: "Meer uit de calculator halen", perMonth: "/ maand", once: "eenmalig", intro: "Introductieprijs tot en met 31 december 2026. Vanaf 1 januari 2027: €14,99.", legal: "Bij betaling vraag je directe toegang tot deze digitale dienst en doe je afstand van je herroepingsrecht van 14 dagen.", f1: "42 populaire EV-modellen", f2: "Basiscalculator voor DC en AC laden", startFree: "Gratis starten", p1: "Alle 138+ EV-modellen, alle merken en varianten", p2: "Nieuwe voertuigen als eerste", p3: "Eenmalig betalen, geen abonnement", goPremium: "Premium nemen", openApp: "Al een account? Open de volledige calculator", perHour: "per uur", battTo: "Batterij", power: "laadvermogen", limitedBy: "begrensd door de auto", more_cars: "Meer auto's met Premium" },
+        en: { login: "Log in", h1: "How many km do you add?", sub: "Pick your car, set how long you charge and see the kilometres right away.", car: "Car", battery: "Battery now", charger: "Charger (kW)", ac: "home / AC", fast: "fast", faster: "faster", ultra: "ultra", time: "Charging time", err: "The vehicles could not be loaded. Please try again later.", "in": "in", minutes: "minutes", note: "Estimate based on the model's charging curve and average consumption. Real values depend on temperature, driving style and the charger.", more: "Get more from the calculator", perMonth: "/ month", once: "one-time", intro: "Introductory price until 31 December 2026 inclusive. From 1 January 2027: €14.99.", legal: "By paying you request immediate access to this digital service and waive your 14-day right of withdrawal.", f1: "42 popular EV models", f2: "Basic calculator for DC and AC charging", startFree: "Start free", p1: "All 138+ EV models, all brands and variants", p2: "New vehicles first", p3: "Pay once, no subscription", goPremium: "Go Premium", openApp: "Already have an account? Open the full calculator", perHour: "per hour", battTo: "Battery", power: "charging power", limitedBy: "limited by the car", more_cars: "More cars with Premium" },
+        fr: { login: "Connexion", h1: "Combien de km ajoutez-vous ?", sub: "Choisissez votre voiture, la durée de charge et voyez tout de suite les kilomètres.", car: "Voiture", battery: "Batterie actuelle", charger: "Borne (kW)", ac: "maison / AC", fast: "rapide", faster: "plus rapide", ultra: "ultra", time: "Durée de charge", err: "Impossible de charger les véhicules. Réessayez plus tard.", "in": "en", minutes: "minutes", note: "Estimation basée sur la courbe de charge et la consommation moyenne du modèle. Les valeurs réelles dépendent de la température, du style de conduite et de la borne.", more: "Tirer plus de la calculatrice", perMonth: "/ mois", once: "paiement unique", intro: "Prix d'introduction jusqu'au 31 décembre 2026 inclus. Dès le 1er janvier 2027 : 14,99 €.", legal: "En payant, vous demandez l'accès immédiat à ce service numérique et renoncez à votre droit de rétractation de 14 jours.", f1: "42 modèles EV populaires", f2: "Calculatrice de base pour la charge DC et AC", startFree: "Commencer gratuitement", p1: "Plus de 138 modèles EV, toutes marques et variantes", p2: "Nouveaux véhicules en premier", p3: "Paiement unique, sans abonnement", goPremium: "Passer à Premium", openApp: "Déjà un compte ? Ouvrir la calculatrice complète", perHour: "par heure", battTo: "Batterie", power: "puissance de charge", limitedBy: "limitée par la voiture", more_cars: "Plus de voitures avec Premium" }
       };
       var LANGS = ["en", "nl", "fr"], lang = "nl", vehicles = [], sel = null, kw = 50, mins = 10, soc = 20;
       function $(id) { return document.getElementById(id); }
@@ -562,6 +564,7 @@ app.get('/', (c) => {
         });
       }
 
+      if (Date.now() >= Date.parse("2027-01-01T00:00:00+01:00")) { $("evPremPrice").textContent = "€14,99"; $("evIntro").style.display = "none"; }
       var th = "light", lg = "nl";
       try { th = localStorage.getItem("theme") || "light"; lg = localStorage.getItem("language") || "nl"; } catch (e) {}
       setTheme(th); window.setLanguage(lg);
@@ -1245,6 +1248,12 @@ app.delete('/api/admin/vehicles/:id', authMiddleware, requireRole(['admin']), as
 // ===== MOLLIE PAYMENT ENDPOINTS =====
 
 // Create Mollie payment (requires authentication)
+// One-time Premium price: introductory EUR 7.99 until 31 Dec 2026 (Brussels), EUR 14.99 from 1 Jan 2027
+const PRICE_CHANGE_AT = Date.parse('2027-01-01T00:00:00+01:00')
+function premiumPrice(): string {
+  return Date.now() < PRICE_CHANGE_AT ? '7.99' : '14.99'
+}
+
 app.post('/api/mollie/create-payment', authMiddleware, async (c) => {
   const { DB, MOLLIE_API_KEY } = c.env
   const user = c.get('user')
@@ -1301,7 +1310,11 @@ app.post('/api/mollie/create-payment', authMiddleware, async (c) => {
       `).bind(customerId, userData.id).run()
     }
     
-    // Create first payment (€4.99)
+    if (userData.role === 'premium' || userData.role === 'admin') {
+      return c.json({ success: false, error: 'Account already has Premium access' }, 400)
+    }
+
+    // Create one-time payment (no subscription)
     const paymentResponse = await fetch('https://api.mollie.com/v2/payments', {
       method: 'POST',
       headers: {
@@ -1311,18 +1324,17 @@ app.post('/api/mollie/create-payment', authMiddleware, async (c) => {
       body: JSON.stringify({
         amount: {
           currency: 'EUR',
-          value: '4.99'
+          value: premiumPrice()
         },
-        description: 'EV Charge Calculator - Premium Subscription',
+        description: 'EV Charge Calculator - Premium (eenmalige betaling)',
         redirectUrl: `${new URL(c.req.url).origin}/account?payment=success`,
         webhookUrl: `${new URL(c.req.url).origin}/api/mollie/webhook`,
         metadata: {
           userId: userData.id.toString(),
           customerId: customerId,
-          type: 'subscription_first_payment'
+          type: 'lifetime'
         },
-        customerId: customerId,
-        sequenceType: 'first'
+        customerId: customerId
       })
     })
     
@@ -1393,51 +1405,22 @@ app.post('/api/mollie/webhook', async (c) => {
     // Handle payment status
     if (payment.status === 'paid') {
       console.log('[MOLLIE WEBHOOK] Processing paid payment for user:', userId)
-      // Create subscription for recurring payments
-      const customerId = payment.customerId
-      
-      // Create Mollie subscription
-      const subscriptionResponse = await fetch(`https://api.mollie.com/v2/customers/${customerId}/subscriptions`, {
-        method: 'POST',
-        headers: {
-          'Authorization': `Bearer ${MOLLIE_API_KEY}`,
-          'Content-Type': 'application/json'
-        },
-        body: JSON.stringify({
-          amount: {
-            currency: 'EUR',
-            value: '4.99'
-          },
-          interval: '1 month',
-          description: 'EV Charge Calculator - Premium Subscription',
-          webhookUrl: `${new URL(c.req.url).origin}/api/mollie/webhook`,
-          metadata: {
-            userId: userId
-          }
-        })
-      })
-      
-      let subscriptionId = null
-      if (subscriptionResponse.ok) {
-        const subscription = await subscriptionResponse.json()
-        subscriptionId = subscription.id
-        console.log('[MOLLIE WEBHOOK] Subscription created:', subscriptionId)
-      } else {
-        const errorText = await subscriptionResponse.text()
-        console.error('[MOLLIE WEBHOOK] Failed to create subscription:', errorText)
+      // One-time payment: grant Premium permanently (no subscription, no renewal)
+      const paidValue = payment.amount && payment.amount.value
+      if (payment.metadata?.type !== 'lifetime' || (paidValue !== '7.99' && paidValue !== '14.99')) {
+        console.error('[MOLLIE WEBHOOK] Unexpected payment type/amount, not upgrading:', payment.metadata?.type, paidValue)
+        return c.text('OK', 200)
       }
-      
-      // Update user to premium with subscription details
       const updateResult = await DB.prepare(`
         UPDATE users 
-        SET role = 'premium',
-            mollie_subscription_id = ?,
-            subscription_status = 'active',
-            subscription_end_date = datetime('now', '+1 month'),
+        SET role = CASE WHEN role = 'admin' THEN 'admin' ELSE 'premium' END,
+            mollie_subscription_id = NULL,
+            subscription_status = 'lifetime',
+            subscription_end_date = NULL,
             updated_at = CURRENT_TIMESTAMP
         WHERE id = ?
-      `).bind(subscriptionId, userId).run()
-      
+      `).bind(userId).run()
+      const subscriptionId = null
       console.log(`[MOLLIE WEBHOOK] User ${userId} upgraded to premium with subscription ${subscriptionId}. Rows affected: ${updateResult.meta?.changes || 0}`)
     } else if (payment.status === 'failed' || payment.status === 'expired' || payment.status === 'canceled') {
       console.log(`Payment ${paymentId} ${payment.status} for user ${userId}`)
@@ -1775,8 +1758,9 @@ app.get('/api/subscription-tiers', (c) => {
       {
         id: 'premium',
         name: 'Premium',
-        price: 4.99,
-        period: 'month',
+        price: Date.now() < PRICE_CHANGE_AT ? 7.99 : 14.99,
+        period: 'one-time',
+        note: Date.now() < PRICE_CHANGE_AT ? 'Introductieprijs tot en met 31 december 2026, daarna €14,99' : '',
         features: [
           'Alle Free features',
           '137+ EV modellen (alle merken)',
@@ -1889,7 +1873,7 @@ app.get('/account', authMiddleware, async (c) => {
                     ` : userData?.role === 'premium' ? `
                     <div class="text-sm">
                         <i class="fas fa-check-circle text-green-600 mr-2"></i>
-                        ${userData?.subscription_status === 'active' ? 'Active' : userData?.subscription_status === 'canceled' ? 'Canceled' : 'Active'}
+                        ${userData?.subscription_status === 'canceled' ? 'Canceled' : 'Active'}
                     </div>
                     ` : ''}
                 </div>
@@ -1898,7 +1882,7 @@ app.get('/account', authMiddleware, async (c) => {
                 <div class="flex flex-col space-y-3 mt-4">
                   <div class="flex justify-between items-center py-2 border-b border-gray-100">
                     <span class="text-sm text-gray-600">Price</span>
-                    <span class="text-sm font-medium text-gray-900">€4.99 / month</span>
+                    <span class="text-sm font-medium text-gray-900">${userData?.subscription_status === 'lifetime' ? 'Eenmalig betaald' : '€4.99 / month'}</span>
                   </div>
                   <div class="flex justify-between items-center py-2 border-b border-gray-100">
                     <span class="text-sm text-gray-600">Payment Method</span>
@@ -1908,8 +1892,8 @@ app.get('/account', authMiddleware, async (c) => {
                   </div>
                   <div class="flex justify-between items-center py-2">
                     <span class="text-sm text-gray-600">Status</span>
-                    <span class="text-sm font-medium ${userData?.subscription_status === 'active' ? 'text-green-600' : 'text-orange-600'}">
-                      ${userData?.subscription_status === 'active' ? 'Active - Auto-renewing' : 'Canceled - Access until end of period'}
+                    <span class="text-sm font-medium ${userData?.subscription_status === 'canceled' ? 'text-orange-600' : 'text-green-600'}">
+                      ${userData?.subscription_status === 'lifetime' ? 'Premium - blijvend, geen abonnement' : userData?.subscription_status === 'active' ? 'Active - Auto-renewing' : 'Canceled - Access until end of period'}
                     </span>
                   </div>
                 </div>
