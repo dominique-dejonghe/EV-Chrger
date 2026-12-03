@@ -407,7 +407,7 @@ function showPremiumUpgradeModal(vehicle) {
         <div class="w-16 h-16 sm:w-20 sm:h-20 mx-auto mb-3 sm:mb-4 bg-gradient-to-r from-yellow-500 to-orange-500 rounded-full flex items-center justify-center shadow-lg">
           <i class="fas fa-crown text-3xl sm:text-4xl text-white"></i>
         </div>
-        <h2 class="text-2xl sm:text-3xl font-semibold mb-2 text-gray-900">Premium Vehicle</h2>
+        <h2 class="text-2xl sm:text-3xl font-semibold mb-2 text-gray-900">Premium</h2>
         <p class="text-sm sm:text-base text-gray-600">
           ${vehicle.message || (vehicle.make + ' ' + vehicle.model + ' ' + (vehicle.variant || '') + ' is only available for Premium members')}
         </p>
@@ -1794,4 +1794,4 @@ if (document.readyState === 'loading') {
 } else {
   // Document already loaded (hot reload case)
   initializeApp()
-          }
+        }
