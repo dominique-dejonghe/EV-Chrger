@@ -1525,6 +1525,23 @@ app.post('/api/calculate', optionalAuthMiddleware, async (c) => {
   const { vehicleId, chargerPowerKw, startSoc = 20, endSoc = 80, electricityPrice = 0.30 } = await c.req.json()
   
   try {
+    // Free accounts get 3 calculations in total (each successful /api/calculate call counts as one).
+    // Premium and admin are unlimited. Anonymous API calls are not allowed.
+    const FREE_LIMIT = 3
+    const authUser = c.get('user')
+    if (!authUser?.userId) {
+      return c.json({ success: false, error: 'login_required' }, 401)
+    }
+    const roleRow = await DB.prepare(`SELECT role FROM users WHERE id = ?`).bind(authUser.userId).first()
+    let freeUsed: number | null = null
+    if (roleRow?.role === 'free') {
+      const usedRow = await DB.prepare(`SELECT COUNT(*) as count FROM calculation_history WHERE user_id = ?`).bind(authUser.userId).first()
+      freeUsed = Number(usedRow?.count || 0)
+      if (freeUsed >= FREE_LIMIT) {
+        return c.json({ success: false, error: 'free_limit_reached', limit: FREE_LIMIT, used: freeUsed }, 403)
+      }
+    }
+
     // Get vehicle data
     const vehicle = await DB.prepare(`
       SELECT * FROM vehicles WHERE id = ?
@@ -1638,6 +1655,9 @@ app.post('/api/calculate', optionalAuthMiddleware, async (c) => {
       // Don't fail the request if tracking fails
     }
     
+    if (freeUsed !== null) {
+      return c.json({ ...result, usage: { used: freeUsed + 1, limit: FREE_LIMIT } })
+    }
     return c.json(result)
   } catch (error) {
     console.error('Calculation error:', error)
