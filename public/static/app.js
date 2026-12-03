@@ -440,9 +440,9 @@ function showPremiumUpgradeModal(vehicle) {
       
       <div class="text-center mb-4">
         <div class="text-3xl sm:text-4xl font-semibold mb-2 text-gray-900">
-          €4.99<span class="text-base sm:text-lg text-gray-600 font-normal">/month</span>
+          ${Date.now() < Date.parse('2027-01-01T00:00:00+01:00') ? '€7,99' : '€14,99'}<span class="text-base sm:text-lg text-gray-600 font-normal"> eenmalig</span>
         </div>
-        <p class="text-xs sm:text-sm text-gray-600">30-day money-back guarantee</p>
+        <p class="text-xs sm:text-sm text-gray-600">${Date.now() < Date.parse('2027-01-01T00:00:00+01:00') ? 'Introductieprijs tot en met 31 december 2026, daarna €14,99. ' : ''}Eenmalige betaling, geen abonnement.</p>
       </div>
       
       <div class="flex gap-2 sm:gap-3">
@@ -1054,9 +1054,9 @@ function displayPricingTiers(tiers) {
       <div class="text-center mb-6">
         <h3 class="text-2xl font-semibold mb-2 text-gray-900">${tier.name}</h3>
         <div class="text-4xl font-semibold mb-1 text-gray-900">
-          ${tier.price === 0 ? 'Free' : `€${tier.price}`}
+          ${tier.price === 0 ? 'Free' : `€${String(tier.price).replace('.', ',')}`}
         </div>
-        ${tier.period ? `<div class="text-sm text-gray-600">per ${tier.period}</div>` : ''}
+        ${tier.period === 'one-time' ? `<div class="text-sm text-gray-600">eenmalig</div>${tier.note ? `<div class="text-xs text-gray-500 mt-1">${tier.note}</div>` : ''}` : tier.period ? `<div class="text-sm text-gray-600">per ${tier.period}</div>` : ''}
       </div>
       
       <ul class="space-y-3 mb-8">
@@ -1103,6 +1103,11 @@ async function selectTier(tierId) {
     return
   }
   
+  // EU digital-content rule: explicit consent to immediate access and loss of withdrawal right
+  if (!confirm('Eenmalige betaling, geen abonnement.\n\nDoor te betalen vraag je directe toegang tot deze digitale dienst en doe je afstand van je herroepingsrecht van 14 dagen.\n\nDoorgaan naar betaling?')) {
+    return
+  }
+
   try {
     // Show loading notification
     showNotification('Preparing Mollie checkout...', 'info')
@@ -1777,4 +1782,4 @@ if (document.readyState === 'loading') {
 } else {
   // Document already loaded (hot reload case)
   initializeApp()
-}
+                                         }
