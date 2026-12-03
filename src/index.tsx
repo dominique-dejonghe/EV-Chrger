@@ -112,6 +112,8 @@ app.get('/', (c) => {
       .ev-logo-s { height: 24px; width: 24px; fill: var(--text); opacity: .85; }
       .ev-sil { height: 22px; width: 62px; fill: var(--accent); }
       .ev-sil circle { fill: var(--text); }
+      .ev-chips.six { grid-template-columns: repeat(6, 1fr); gap: 5px; }
+      .ev-calc .ev-chips.six .ev-chip { font-size: 14px; padding-left: 0; padding-right: 0; }
       #evError { display: none; color: #b91c1c; font-size: 14px; margin-top: 10px; }
     </style>
 </head>
@@ -145,8 +147,10 @@ app.get('/', (c) => {
 
         <div class="ev-label"><span data-i18n="charger">Laadpaal</span><b id="evKwVal">50 kW</b></div>
         <input id="evKwR" class="ev-range" type="range" min="3" max="350" value="50" step="1" aria-label="kW">
-        <div class="ev-chips" id="evKwQ">
+        <div class="ev-chips six" id="evKwQ">
+          <button class="ev-chip" data-v="7">7</button>
           <button class="ev-chip" data-v="11">11</button>
+          <button class="ev-chip" data-v="22">22</button>
           <button class="ev-chip" data-v="50">50</button>
           <button class="ev-chip" data-v="150">150</button>
           <button class="ev-chip" data-v="350">350</button>
