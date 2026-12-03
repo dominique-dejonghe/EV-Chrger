@@ -407,9 +407,9 @@ function showPremiumUpgradeModal(vehicle) {
         <div class="w-16 h-16 sm:w-20 sm:h-20 mx-auto mb-3 sm:mb-4 bg-gradient-to-r from-yellow-500 to-orange-500 rounded-full flex items-center justify-center shadow-lg">
           <i class="fas fa-crown text-3xl sm:text-4xl text-white"></i>
         </div>
-        <h2 class="text-2xl sm:text-3xl font-semibold mb-2 text-gray-900">Premium Vehicle</h2>
+        <h2 class="text-2xl sm:text-3xl font-semibold mb-2 text-gray-900">Premium</h2>
         <p class="text-sm sm:text-base text-gray-600">
-          ${vehicle.make} ${vehicle.model} ${vehicle.variant || ''} is only available for Premium members
+          ${vehicle.message || (vehicle.make + ' ' + vehicle.model + ' ' + (vehicle.variant || '') + ' is only available for Premium members')}
         </p>
       </div>
       
@@ -771,10 +771,22 @@ async function calculateChargingSpeed() {
     if (response.data.success) {
       appState.lastCalculation = response.data.calculation
       displayResults(response.data.calculation)
+      if (response.data.usage) {
+        const left = response.data.usage.limit - response.data.usage.used
+        showNotification(left > 0
+          ? `Gratis proef: berekening ${response.data.usage.used} van ${response.data.usage.limit}. Nog ${left} over.`
+          : `Gratis proef: dit was je laatste (${response.data.usage.used} van ${response.data.usage.limit}). Neem Premium om verder te gaan.`, 'info')
+      }
     }
   } catch (error) {
-    console.error('Calculation failed:', error)
-    showNotification('Calculation failed', 'error')
+    if (error.response && error.response.status === 403 && error.response.data && error.response.data.error === 'free_limit_reached') {
+      showPremiumUpgradeModal({ message: 'Je 3 gratis berekeningen zijn gebruikt. Neem Premium om onbeperkt verder te rekenen.' })
+    } else if (error.response && error.response.status === 401) {
+      window.location.href = '/'
+    } else {
+      console.error('Calculation failed:', error)
+      showNotification('Calculation failed', 'error')
+    }
   } finally {
     calculateBtn.disabled = false
     calculateBtn.innerHTML = '<i class="fas fa-calculator mr-2"></i>Calculate Charging Speed'
@@ -1782,4 +1794,4 @@ if (document.readyState === 'loading') {
 } else {
   // Document already loaded (hot reload case)
   initializeApp()
-                                         }
+        }
