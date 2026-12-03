@@ -1418,8 +1418,11 @@ app.post('/api/mollie/webhook', async (c) => {
             subscription_status = 'lifetime',
             subscription_end_date = NULL,
             updated_at = CURRENT_TIMESTAMP
-        WHERE id = ?
-      `).bind(userId).run()
+        WHERE id = ? AND (? = 'live' OR role = 'admin')
+      `).bind(userId, payment.mode).run()
+      if (payment.mode !== 'live') {
+        console.error('[MOLLIE WEBHOOK] Non-live payment: Premium only granted to admin accounts')
+      }
       const subscriptionId = null
       console.log(`[MOLLIE WEBHOOK] User ${userId} upgraded to premium with subscription ${subscriptionId}. Rows affected: ${updateResult.meta?.changes || 0}`)
     } else if (payment.status === 'failed' || payment.status === 'expired' || payment.status === 'canceled') {
