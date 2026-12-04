@@ -5,6 +5,7 @@
     "/static/*",
     "/manifest.json",
     "/sw.js",
-    "/icons/*"
+    "/icons/*",
+    "/km*"
   ]
 }
