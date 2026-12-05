@@ -100,6 +100,15 @@ app.get('/', (c) => {
       .ev-calc .ev-chip { padding: 7px 2px; font-size: 14px; border-radius: 10px; }
       .ev-calc .ev-result { margin: auto 0 10px; position: sticky; bottom: 10px; padding: 12px 14px; border-radius: 18px; box-shadow: 0 6px 24px rgba(0,0,0,.22); }
       .ev-calc .ev-big, .ev-calc .ev-big #evKm { font-size: 46px !important; }
+      .ev-bat { position: relative; height: 30px; max-width: 260px; margin: 0 auto 8px; border: 3px solid rgba(255,255,255,.9); border-radius: 9px; background: rgba(255,255,255,.12); overflow: hidden; }
+      .ev-bat::after { content: ""; position: absolute; right: -3px; top: 8px; width: 3px; height: 8px; background: rgba(255,255,255,.9); }
+      .ev-bat-base { position: absolute; left: 0; top: 0; bottom: 0; background: rgba(255,255,255,.35); }
+      .ev-bat-fill { position: absolute; top: 0; bottom: 0; background: #22c55e repeating-linear-gradient(135deg, rgba(255,255,255,.28) 0 8px, rgba(255,255,255,0) 8px 16px); background-size: 22px 22px; animation: evStripe .8s linear infinite; }
+      .ev-bat-bolt { position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); font-size: 18px; animation: evPulse 1s ease-in-out infinite; filter: drop-shadow(0 0 3px rgba(0,0,0,.45)); }
+      .ev-bat-pct { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); font-size: 11px; font-weight: 700; color: #fff; text-shadow: 0 0 3px rgba(0,0,0,.6); }
+      @keyframes evStripe { to { background-position: 22px 0; } }
+      @keyframes evPulse { 0%,100% { transform: translate(-50%,-50%) scale(1); opacity: .85; } 50% { transform: translate(-50%,-50%) scale(1.3); opacity: 1; } }
+      @media (prefers-reduced-motion: reduce) { .ev-bat-fill, .ev-bat-bolt { animation: none; } }
       .ev-calc .ev-big span:last-child { font-size: 20px; }
       .ev-calc .ev-res-sub { margin-top: 2px; font-size: 14px; }
       .ev-calc .ev-res-det { margin-top: 4px; font-size: 12px; }
@@ -165,6 +174,7 @@ app.get('/', (c) => {
         <div id="evError" data-i18n="err">De voertuigen konden niet geladen worden. Probeer later opnieuw.</div>
       </section>
       <section class="ev-result" aria-live="polite">
+        <div class="ev-bat" aria-hidden="true"><div class="ev-bat-base" id="evBase"></div><div class="ev-bat-fill" id="evFill"></div><span class="ev-bat-bolt">⚡</span><span class="ev-bat-pct" id="evPct"></span></div>
         <div class="ev-big">+<span id="evKm" style="font-size:64px;font-weight:800;margin:0">--</span><span>km</span></div>
         <div class="ev-res-sub"><span data-i18n="in">in</span> <span id="evMin">10</span> <span data-i18n="minutes">minuten</span></div>
         <div class="ev-res-det" id="evDet"></div>
@@ -538,11 +548,30 @@ app.get('/', (c) => {
         if (LOGOS[sel.make]) h += '<svg class="ev-logo-s" viewBox="0 0 24 24" aria-hidden="true"><path d="' + LOGOS[sel.make] + '"/></svg>';
         el.innerHTML = h;
       }
+      var evTok = 0, evLast = null, evLastKm = 0;
+      function evAnim(r) {
+        var id = ++evTok, t0 = null, from = evLast === null ? soc : evLast, to = r.endSoc, k0 = evLastKm, k1 = Math.round(r.km);
+        var base = $("evBase"), fill = $("evFill");
+        base.style.width = soc + "%"; fill.style.left = soc + "%";
+        $("evPct").textContent = soc + "% → " + Math.round(to) + "%";
+        if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          fill.style.width = Math.max(0, to - soc) + "%"; $("evKm").textContent = k1; evLast = to; evLastKm = k1; return;
+        }
+        function step(ts) {
+          if (id !== evTok) return;
+          if (t0 === null) t0 = ts;
+          var p = Math.min(1, (ts - t0) / 1200), e = 1 - Math.pow(1 - p, 3);
+          fill.style.width = Math.max(0, from + (to - from) * e - soc) + "%";
+          $("evKm").textContent = Math.round(k0 + (k1 - k0) * e);
+          if (p < 1) requestAnimationFrame(step); else { evLast = to; evLastKm = k1; }
+        }
+        requestAnimationFrame(step);
+      }
       function render() {
         if (!sel) return;
         art();
         var r = simulate(sel, soc, kw, mins);
-        $("evKm").textContent = Math.round(r.km);
+        evAnim(r);
         $("evMin").textContent = mins;
         $("evSocVal").textContent = soc + "%";
         syncQuick();
